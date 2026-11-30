@@ -1,69 +1,57 @@
 <script>
 export default {
   name: 'IFXDisplayAddressList',
-  props: ['data'],
+  props: [
+    'data'
+  ]
 }
 </script>
 <template>
-  <v-layout column>
-    <v-flex>
-      <v-layout row v-for="address in data" :key="address.type">
-        <v-flex>
-          <v-layout column>
-            <v-flex>
-              <v-layout row>
-                <v-flex xs4>
-                  Street address
-                </v-flex>
-                <v-flex>
-                  {{ address.street1 }}
-                </v-flex>
-              </v-layout>
-            </v-flex>
-            <v-flex>
-              <v-layout row>
-                <v-flex xs4>
-                  City
-                </v-flex>
-                <v-flex>
-                  {{ address.city }}
-                </v-flex>
-              </v-layout>
-            </v-flex>
-            <v-flex>
-              <v-layout row>
-                <v-flex xs4>
-                  State
-                </v-flex>
-                <v-flex>
-                  {{ address.state }}
-                </v-flex>
-              </v-layout>
-            </v-flex>
-            <v-flex>
-              <v-layout row>
-                <v-flex xs4>
-                  Country
-                </v-flex>
-                <v-flex>
-                  {{ address.country }}
-                </v-flex>
-              </v-layout>
-            </v-flex>
-            <v-flex>
-              <v-layout row>
-                <v-flex xs4>
-                  Postal code
-                </v-flex>
-                <v-flex>
-                  {{ address.postal_code }}
-                </v-flex>
-              </v-layout>
-            </v-flex>
-          </v-layout>
-        </v-flex>
-      </v-layout>
-    </v-flex>
-  </v-layout>
+  <v-row v-for="address in data" :key="address.type" density="compact" class="pt-2">
+    <v-col>
+      <v-row density="compact">
+        <v-col cols="4" class="ar-field-label">
+          Street address
+        </v-col>
+        <v-col class="ar-field-value">
+          {{address.street1}}
+        </v-col>
+      </v-row>
+      <v-row density="compact">
+        <v-col cols="4" class="ar-field-label">
+          City
+        </v-col>
+        <v-col class="ar-field-value">
+          {{address.city}}
+        </v-col>
+      </v-row>
+      <v-row density="compact">
+        <v-col cols="4" class="ar-field-label">
+          State
+        </v-col>
+        <v-col class="ar-field-value">
+          {{address.state}}
+        </v-col>
+      </v-row>
+      <v-row density="compact">
+        <v-col cols="4" class="ar-field-label">
+          Country
+        </v-col>
+        <v-col class="ar-field-value">
+          {{address.country}}
+        </v-col>
+      </v-row>
+      <v-row density="compact">
+        <v-col cols="4" class="ar-field-label">
+          Postal code
+        </v-col>
+        <v-col class="ar-field-value">
+          {{address.postal_code}}
+        </v-col>
+      </v-row>
+    </v-col>
+  </v-row>
 </template>
-<style scoped></style>
+<style scoped>
+
+</style>

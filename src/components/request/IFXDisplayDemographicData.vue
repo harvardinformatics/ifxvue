@@ -5,71 +5,43 @@ export default {
 }
 </script>
 <template>
-  <v-layout column>
-    <v-flex>
-      <v-layout column>
-        <v-flex>
-          <v-layout row>
-            <v-flex xs4>
-              Scholar Type
-            </v-flex>
-            <v-flex>
-              {{ data.scholar_type }}
-            </v-flex>
-          </v-layout>
-        </v-flex>
-        <v-flex>
-          <v-layout row>
-            <v-flex xs4>
-              Race
-            </v-flex>
-            <v-flex>
-              {{ data.race }}
-            </v-flex>
-          </v-layout>
-        </v-flex>
-        <v-flex>
-          <v-layout row>
-            <v-flex xs4>
-              Ethnicity
-            </v-flex>
-            <v-flex>
-              {{ data.ethnicity }}
-            </v-flex>
-          </v-layout>
-        </v-flex>
-        <v-flex>
-          <v-layout row>
-            <v-flex xs4>
-              Gender
-            </v-flex>
-            <v-flex>
-              {{ data.gender }}
-            </v-flex>
-          </v-layout>
-        </v-flex>
-        <v-flex>
-          <v-layout row>
-            <v-flex xs4>
-              Disability
-            </v-flex>
-            <v-flex>
-              {{ data.disability }}
-            </v-flex>
-          </v-layout>
-        </v-flex>
-        <v-flex>
-          <v-layout row>
-            <v-flex xs4>
-              Citizenship
-            </v-flex>
-            <v-flex>
-              {{ data.citizenship }}
-            </v-flex>
-          </v-layout>
-        </v-flex>
-      </v-layout>
-    </v-flex>
-  </v-layout>
+  <v-row class="pt-1" density="compact">
+    <v-col class="ar-field-label">
+      Scholar Type
+    </v-col>
+    <v-col class="ar-field-value">
+      {{ data.scholar_type }}
+    </v-col>
+  </v-row>
+  <v-row density="compact">
+    <v-col class="ar-field-label">Race</v-col>
+    <v-col class="ar-field-value">
+      {{ data.race }}
+    </v-col>
+  </v-row>
+  <v-row density="compact">
+    <v-col class="ar-field-label">Ethnicity</v-col>
+    <v-col class="ar-field-value">
+      {{ data.ethnicity }}
+    </v-col>
+  </v-row>
+  <v-row density="compact">
+    <v-col class="ar-field-label">Gender</v-col>
+    <v-col class="ar-field-value">
+      {{ data.gender }}
+    </v-col>
+  </v-row>
+  <v-row density="compact">
+    <v-col class="ar-field-label">Disability</v-col>
+    <v-col class="ar-field-value">
+      {{ data.disability }}
+    </v-col>
+  </v-row>
+  <v-row density="compact">
+    <v-col class="ar-field-label">Citizenship</v-col>
+    <v-col class="ar-field-value">
+      {{ data.citizenship }}
+    </v-col>
+  </v-row>
 </template>
 <style scoped></style>

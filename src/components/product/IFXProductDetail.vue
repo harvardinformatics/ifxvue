@@ -56,7 +56,7 @@ export default {
       </template>
     </IFXPageHeader>
     <v-container px-5 py-0>
-      <v-row justify="start" align="center" dense>
+      <v-row justify="start" align="center" density="compact">
         <v-col sm="2">
           <h3>Product Number</h3>
         </v-col>
@@ -64,7 +64,7 @@ export default {
           {{ item.productNumber }}
         </v-col>
       </v-row>
-      <v-row justify="start" align="center" dense>
+      <v-row justify="start" align="center" density="compact">
         <v-col sm="2">
           <h3>Facility</h3>
         </v-col>
@@ -72,7 +72,7 @@ export default {
           {{ item.facility }}
         </v-col>
       </v-row>
-      <v-row justify="start" align="center" dense>
+      <v-row justify="start" align="center" density="compact">
         <v-col sm="2">
           <h3>Description</h3>
         </v-col>
@@ -80,7 +80,7 @@ export default {
           {{ item.description }}
         </v-col>
       </v-row>
-      <v-row justify="start" align="center" dense>
+      <v-row justify="start" align="center" density="compact">
         <v-col sm="2">
           <h3>Object Code Category</h3>
         </v-col>
@@ -88,7 +88,7 @@ export default {
           {{ item.objectCodeCategory }}
         </v-col>
       </v-row>
-      <v-row justify="start" align="center" dense>
+      <v-row justify="start" align="center" density="compact">
         <v-col sm="2">
           <h3>Billable</h3>
         </v-col>
@@ -97,7 +97,7 @@ export default {
           <span v-else>No</span>
         </v-col>
       </v-row>
-      <v-row v-if="item.parent" justify="start" align="center" dense>
+      <v-row v-if="item.parent" justify="start" align="center" density="compact">
         <v-col sm="2">
           <h3>Parent product</h3>
         </v-col>
@@ -126,14 +126,14 @@ export default {
           >
             <template #active="{ item }">
               <v-tooltip v-if="item.active" top>
-                <template v-slot:activator="{ on, attrs }">
-                  <v-icon v-on="on" v-bind="attrs" color="#fcbd01">lightbulb</v-icon>
+                <template v-slot:activator="{ props }">
+                  <v-icon v-bind="props" color="#fcbd01">lightbulb</v-icon>
                 </template>
                 <span>Active rate</span>
               </v-tooltip>
               <v-tooltip v-else top>
-                <template v-slot:activator="{ on, attrs }">
-                  <v-icon v-on="on" v-bind="attrs" color="#ccc">lightbulb</v-icon>
+                <template v-slot:activator="{ props }">
+                  <v-icon v-bind="props" color="#ccc">lightbulb</v-icon>
                 </template>
                 <span>Inactive rate</span>
               </v-tooltip>
@@ -142,7 +142,7 @@ export default {
               <span v-if="item.description">
                 {{ item.description }}
               </span>
-              <span v-else class="grey--text">None</span>
+              <span v-else class="text-grey">None</span>
             </template>
             <template #maxQty="{ item }">
               {{ item.maxQty ? `${pluralize(item.maxQty, item.units)}` : '∞' }}

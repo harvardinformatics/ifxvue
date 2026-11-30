@@ -5,61 +5,28 @@ export default {
 }
 </script>
 <template>
-  <v-layout column>
-    <v-flex>
-      <v-layout>
-        <v-flex v-if="data && data.title">
-          <v-layout column>
-            <v-flex>
-              <v-layout row>
-                <v-flex xs4>
-                  Title
-                </v-flex>
-                <v-flex>
-                  {{ data.title }}
-                </v-flex>
-              </v-layout>
-            </v-flex>
-          </v-layout>
-          <v-layout column>
-            <v-flex>
-              <v-layout row>
-                <v-flex xs4>
-                  Status
-                </v-flex>
-                <v-flex>
-                  {{ data.status }}
-                </v-flex>
-              </v-layout>
-            </v-flex>
-          </v-layout>
-          <v-layout column>
-            <v-flex>
-              <v-layout row>
-                <v-flex xs4>
-                  Estimated Start Date
-                </v-flex>
-                <v-flex>
-                  {{ data.estimated_start_date }}
-                </v-flex>
-              </v-layout>
-            </v-flex>
-          </v-layout>
-          <v-layout column>
-            <v-flex>
-              <v-layout row>
-                <v-flex xs4>
-                  Estimated duration
-                </v-flex>
-                <v-flex>
-                  {{ data.estimated_duration }}
-                </v-flex>
-              </v-layout>
-            </v-flex>
-          </v-layout>
-        </v-flex>
-      </v-layout>
-    </v-flex>
-  </v-layout>
+  <v-row v-if="data && data.title"  class="pt-1" density="compact">
+    <v-col cols="12">
+      {{ data.title }}
+    </v-col>
+  </v-row>
+  <v-row density="compact">
+    <v-col class="ar-field-label">Current State</v-col>
+    <v-col class="ar-field-value">
+      {{ $stateDisplay(data.current_state) }}
+    </v-col>
+  </v-row>
+  <v-row density="compact">
+    <v-col class="ar-field-label">Estimated Start Date</v-col>
+    <v-col class="ar-field-value">
+      {{ data.estimated_start_date }}
+    </v-col>
+  </v-row>
+  <v-row density="compact">
+    <v-col class="ar-field-label">Estimated duration</v-col>
+    <v-col class="ar-field-value">
+      {{ data.estimated_duration }}
+    </v-col>
+  </v-row>
 </template>
 <style scoped></style>

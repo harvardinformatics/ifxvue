@@ -107,6 +107,16 @@ export default {
       }
       return null
     },
+    // Method for handling item select/deselect
+    itemSelected(event) {
+      this.$emit('item-selected', event)
+      return null
+    },
+    // Method for handling toggle all items
+    toggleSelectAll(event) {
+      this.$emit('toggle-select-all', event)
+      return null
+    },
   },
   computed: {
     hasRowClickEvent() {
@@ -134,13 +144,25 @@ export default {
       return `${this.itemType}TableItemsPerPage`
     },
     permissionCheckedHeaders() {
-      return this.headers.filter((h) => (h.permission !== undefined ? h.permission : true))
+      return this.headers
+        .filter((h) => (h.permission !== undefined ? h.permission : true))
+        .map((header) => ({
+          ...header,
+          title: header.title ?? header.text,
+          key: header.key ?? header.value,
+        }))
     },
     sortByOptions() {
       if (Array.isArray(this.sortBy)) {
         return this.sortBy.map((key, index) => ({
           key,
-          order: Array.isArray(this.sortDesc) ? (this.sortDesc[index] ? 'desc' : 'asc') : (this.sortDesc ? 'desc' : 'asc')
+          order: Array.isArray(this.sortDesc)
+            ? this.sortDesc[index]
+              ? 'desc'
+              : 'asc'
+            : this.sortDesc
+            ? 'desc'
+            : 'asc',
         }))
       }
       return [{ key: this.sortBy, order: this.sortDesc ? 'desc' : 'asc' }]
@@ -157,6 +179,7 @@ export default {
     :sort-by="sortByOptions"
     :multi-sort="multiSort"
     v-model:items-per-page="itemsPerPage"
+    :items-per-page-options="defaultItemsPerPageOptions"
     :class="rowClass"
     @click:row="clickRow"
     :show-select="showSelect"
@@ -164,6 +187,8 @@ export default {
     return-object
     :loading="loading"
     @update:page="pageChange"
+    @item-selected="itemSelected"
+    @toggle-select-all="toggleSelectAll"
     :page="currentPage"
   >
     <template #header.data-table-select="{ allSelected, selectAll, someSelected }">
@@ -179,7 +204,9 @@ export default {
     </template>
 
     <template #header.rowActionEdit="{ header }">
-      <span class="d-sr-only" :key="header?.key || 'rowActionEdit'">Buttons to go to the Edit page for the item in each row</span>
+      <span class="d-sr-only" :key="header?.key || 'rowActionEdit'">
+        Buttons to go to the Edit page for the item in each row
+      </span>
     </template>
 
     <template #header.rowActionCopy="{ header }">

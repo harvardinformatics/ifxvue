@@ -3,11 +3,17 @@ import axios from 'axios'
 import has from 'lodash/has'
 import forEach from 'lodash/forEach'
 import cloneDeep from 'lodash/cloneDeep'
+import pako from 'pako'
 import Contact from '@/components/contact/IFXContact'
 import { UserFile, User, UserContact, UserAccount } from '@/components/user/IFXUser'
 import Address from '@/components/address/IFXAddress'
 import Affiliation from '@/components/affiliation/IFXAffiliation'
-import { Organization, OrganizationContact, OrganizationUser } from '@/components/organization/IFXOrganization'
+import {
+  Organization,
+  OrganizationContact,
+  OrganizationUser,
+  OrganizationRate,
+} from '@/components/organization/IFXOrganization'
 import IFXMailing from '@/components/mailing/IFXMailing'
 import IFXMessage from '@/components/message/IFXMessage'
 import IFXAuthUser from '@/components/authUser/IFXAuthUser'
@@ -21,7 +27,10 @@ import { ReportRun, Report } from '@/components/report/IFXReport'
 import AccountBillingSummary from '@/components/billingSummary/IFXAccountBillingSummary'
 import UserBillingSummary from '@/components/billingSummary/IFXUserBillingSummary'
 import ProductRateBillingSummary from '@/components/billingSummary/IFXProductRateBillingSummary'
+import ProductBillingSummary from '@/components/billingSummary/IFXProductBillingSummary'
 import Subscription from '@/components/subscription/IFXSubscription'
+import IFXLogChannel from '@/components/channel/IFXLogChannel'
+import IFXLogSubscription from '@/components/channel/IFXLogSubscription'
 
 function isNumeric(val) {
   return !Number.isNaN(parseFloat(val)) && Number.isFinite(val)
@@ -34,6 +43,50 @@ function isJSONString(str) {
     return false
   }
   return true
+}
+
+function compressData(data) {
+  try {
+    const jsonString = JSON.stringify(data)
+    const compressed = pako.deflate(jsonString, { level: 6 }) // Level 6 is a good balance of speed and compression
+
+    // Convert Uint8Array to base64 string in chunks to avoid call stack size errors
+    let binary = ''
+    const chunkSize = 8192
+    for (let i = 0; i < compressed.length; i += chunkSize) {
+      const chunk = compressed.subarray(i, i + chunkSize)
+      binary += String.fromCharCode.apply(null, chunk)
+    }
+    const base64 = btoa(binary)
+    return `__COMPRESSED__${base64}`
+  } catch (e) {
+    console.error('Compression failed, storing uncompressed', e)
+    return JSON.stringify(data)
+  }
+}
+
+function decompressData(compressedString) {
+  try {
+    if (typeof compressedString === 'string' && compressedString.startsWith('__COMPRESSED__')) {
+      const base64 = compressedString.substring(14) // Remove '__COMPRESSED__' prefix
+      const binaryString = atob(base64)
+      const len = binaryString.length
+      const compressed = new Uint8Array(len)
+      for (let i = 0; i < len; i++) {
+        compressed[i] = binaryString.charCodeAt(i)
+      }
+      const decompressed = pako.inflate(compressed, { to: 'string' })
+      return JSON.parse(decompressed)
+    }
+    // If not compressed, try to parse as JSON
+    if (isJSONString(compressedString)) {
+      return JSON.parse(compressedString)
+    }
+    return compressedString
+  } catch (e) {
+    console.error('Decompression failed', e)
+    return null
+  }
 }
 
 const CACHE_TIMER = 1000 * 60 * 60 * 4 // 4 hours
@@ -87,10 +140,17 @@ export default class IFXAPIService {
   get storage() {
     const defaultType = 'local'
     return {
-      getItem: (key, type = defaultType) => {
+      getItem: (key, type = defaultType, useCompression = false) => {
         const storage = type === 'session' ? window.sessionStorage : window.localStorage
         const computedKey = `${this.vars.appKey}_${key}`
         const val = storage.getItem(computedKey)
+        if (!val) return null
+
+        // If compression is enabled and the value is compressed, decompress it
+        if (useCompression && val.startsWith('__COMPRESSED__')) {
+          return decompressData(val)
+        }
+
         if (isNumeric(val)) {
           return parseFloat(val)
         }
@@ -99,10 +159,16 @@ export default class IFXAPIService {
         }
         return val
       },
-      setItem: (key, value, type = defaultType) => {
+      setItem: (key, value, type = defaultType, useCompression = false) => {
         const storage = type === 'session' ? window.sessionStorage : window.localStorage
         const computedKey = `${this.vars.appKey}_${key}`
-        storage.setItem(computedKey, JSON.stringify(value))
+
+        // Use compression for cache data
+        if (useCompression) {
+          storage.setItem(computedKey, compressData(value))
+        } else {
+          storage.setItem(computedKey, JSON.stringify(value))
+        }
       },
       removeItem: (key, type = defaultType) => {
         const storage = type === 'session' ? window.sessionStorage : window.localStorage
@@ -124,7 +190,7 @@ export default class IFXAPIService {
       console.error('Either the item class or the createFunc must be defined')
     }
     if (!createFunc) {
-      createFunc = (data) => new ItemClass(data)
+      createFunc = (data, decompose = false) => new ItemClass(data, decompose)
     }
     if (!decomposeFunc) {
       decomposeFunc = (item) => item
@@ -174,14 +240,10 @@ export default class IFXAPIService {
       isStaff: this.authUser ? this.authUser.isStaff : false,
       // Returns the record for the user that is currently authenticated
       getCurrentUserRecord: async () => {
-        const username = this.authUser.username
-        const users = await this.user.getList({ username })
+        const user = await this.user.getByID(this.authUser.id)
         // TODO switch from console errors to returned errors
-        if (users.length > 1) {
-          console.error('Cannot have more than one returned user')
-        }
-        if (users.length && users.length >= 1) {
-          return users[0]
+        if (user) {
+          return user
         }
         console.error('No user found')
         return null
@@ -255,15 +317,47 @@ export default class IFXAPIService {
   get contact() {
     const baseUrl = this.urls.CONTACTS
     const api = this.genericAPI(baseUrl, Contact)
+
+    // Wrap old update/save/delete methods to clear cache
+    const contactUpdate = api.update
+    const contactSave = api.save
+    const contactDelete = api.delete
+    api.update = async (contact) => {
+      const result = await contactUpdate(contact)
+      this.cache.clear('contact')
+      return result
+    }
+    api.save = async (contact) => {
+      const result = await contactSave(contact)
+      this.cache.clear('contact')
+      return result
+    }
+    api.delete = async (contact) => {
+      const result = await contactDelete(contact)
+      this.cache.clear('contact')
+      return result
+    }
+
     // TODO: this getList method is defined here because the url is different than the baseurl
-    api.getList = async (params) => {
+    api.getList = async (params = {}) => {
       const url = this.urls.GET_CONTACT_LIST
-      const contacts = await this.axios
-        .get(url, { params })
-        .then((res) => Promise.all(res.data.map((contactData) => api.create(contactData))))
-        .catch((err) => {
-          throw new Error(err)
-        })
+      // Check cache for this item type and params
+      let contacts = this.cache.get('contact', params)
+      if (!contacts) {
+        contacts = await this.axios
+          .get(url, { params })
+          .then((res) => {
+            // Cache raw data
+            this.cache.add('contact', params, res.data)
+            return Promise.all(res.data.map((contactData) => api.create(contactData)))
+          })
+          .catch((err) => {
+            throw new Error(err)
+          })
+      } else {
+        // Convert raw data to objects
+        contacts = contacts.map((contactData) => api.create(contactData))
+      }
       return contacts || []
     }
     api.types = ['Email', 'Phone']
@@ -291,7 +385,29 @@ export default class IFXAPIService {
   }
 
   get userFile() {
-    return this.genericAPI(null, UserFile)
+    const baseURL = this.urls.USER_FILES
+    const api = this.genericAPI(baseURL, UserFile)
+    api.getUserCategoriesList = async () => {
+      const url = this.urls.USER_FILE_CATEGORIES
+      return this.axios.get(url).then((res) => res.data)
+    }
+    api.uploadUserFile = (userFileData) => {
+      const formdata = new FormData()
+      formdata.append('user', userFileData.user)
+      formdata.append('file', userFileData.file)
+      formdata.append('category', userFileData.category)
+      if (userFileData?.id) {
+        const userFileUrl = `${baseURL}${userFileData.id}/`
+        return this.axios.put(userFileUrl, formdata, {
+          'Content-Type': 'multipart/form-data',
+        })
+      }
+      return this.axios.post(baseURL, formdata, {
+        'Content-Type': 'multipart/form-data',
+      })
+    }
+    api.save = async (userFile) => api.uploadUserFile(userFile)
+    return api
   }
 
   get user() {
@@ -416,17 +532,24 @@ export default class IFXAPIService {
     api.add = (itemType, params, data) => {
       const key = api.getKey(itemType, params)
       try {
-        this.storage.setItem(key, data, 'session')
+        // Use compression for cache data to save space
+        this.storage.setItem(key, data, 'session', true)
       } catch (e) {
-        console.error(e)
+        console.error('Cache add failed:', e)
       }
     }
 
     api.get = (itemType, params) => {
       const key = api.getKey(itemType, params)
-      const data = this.storage.getItem(key, 'session')
-      if (!data) return null
-      return data
+      try {
+        // Use compression flag when retrieving cache data
+        const data = this.storage.getItem(key, 'session', true)
+        if (!data) return null
+        return data
+      } catch (e) {
+        console.error('Cache get failed:', e)
+        return null
+      }
     }
 
     api.clear = (itemType) => {
@@ -445,6 +568,7 @@ export default class IFXAPIService {
       // Initialize contacts and users as empty arrays - will be filled in if incoming orgData has contacts or users
       newOrgData.contacts = []
       newOrgData.users = []
+      newOrgData.organization_rates = []
 
       // Check if incoming orgData has contacts
       if (orgData.contacts && orgData.contacts.length) {
@@ -478,8 +602,18 @@ export default class IFXAPIService {
         })
         newOrgData.users = organizationUserDataObjs
       }
+      if (orgData.parents && orgData.parents.length) {
+        newOrgData.parents = orgData.parents
+      }
+
+      // Check if incoming orgData has rates
+      if (orgData.organization_rates && orgData.organization_rates.length) {
+        const organizationRateDataObjs = orgData.organization_rates.map((orgRate) => (decompose ? this.organizationRate.decompose(orgRate) : this.organizationRate.create(orgRate)))
+        newOrgData.organization_rates = organizationRateDataObjs
+      }
       // If decomposing, do not create a dynamic organization object
-      return decompose ? newOrgData : new Organization(newOrgData)
+      const result = decompose ? newOrgData : new Organization(newOrgData)
+      return result
     }
     const decomposeFunc = (orgData) => createFunc(orgData, true)
     const api = this.genericAPI(baseUrl, null, createFunc, decomposeFunc)
@@ -536,7 +670,7 @@ export default class IFXAPIService {
         value: 'school',
         text: 'School',
       },
-    ]
+    ].map((r) => ({ ...r, title: r.text })) // Handle both Vuetify 2 and 3
     api.getValidRankByValue = (value) => api.validRanks.find((r) => r.value === value)
     api.getValidRankByText = (text) => api.validRanks.find((r) => r.text === text)
 
@@ -671,6 +805,20 @@ export default class IFXAPIService {
     return this.genericAPI(null, OrganizationUser, createFunc, null)
   }
 
+  get organizationRate() {
+    const createFunc = (orgRateData = {}, decompose = false) => {
+      // Handle the product rate
+      if (!orgRateData.rate) {
+        orgRateData.rate = decompose ? null : this.productRate.create({})
+      } else {
+        orgRateData.rate = decompose ? orgRateData.rate.data : this.productRate.create(orgRateData.rate)
+      }
+      return decompose ? orgRateData.data : new OrganizationRate(orgRateData)
+    }
+    const decomposeFunc = (data) => createFunc(data, true)
+    return this.genericAPI(null, OrganizationRate, createFunc, decomposeFunc)
+  }
+
   // this.$api.contactables.getList(search)
 
   get contactables() {
@@ -783,6 +931,30 @@ export default class IFXAPIService {
     return this.genericAPI(baseURL, IFXMessage)
   }
 
+  get logChannel() {
+    const baseURL = this.urls.LOG_CHANNELS
+    const api = this.genericAPI(baseURL, IFXLogChannel)
+    api.getSubscriberEmails = async (channelIds) => {
+      const url = this.urls.GET_SUBSCRIBER_EMAILS
+      return this.axios.post(url, { channel_ids: channelIds }).then((res) => res.data)
+    }
+    return api
+  }
+
+  get logSubscription() {
+    const baseURL = this.urls.LOG_SUBSCRIPTIONS
+    const createFunc = (logSubscriptionData, decompose = false) => {
+      const newLogSubscriptionData = cloneDeep(logSubscriptionData) || {}
+      if (logSubscriptionData.user) {
+        newLogSubscriptionData.user = decompose
+          ? logSubscriptionData.user.data
+          : this.skinnyUser.create(logSubscriptionData.user)
+      }
+      return decompose ? newLogSubscriptionData : new IFXLogSubscription(newLogSubscriptionData)
+    }
+    return this.genericAPI(baseURL, null, createFunc, (data) => createFunc(data, true))
+  }
+
   get account() {
     const baseURL = this.urls.ACCOUNTS
     const createFunc = (accountData, decompose = false) => {
@@ -888,6 +1060,48 @@ export default class IFXAPIService {
     }
     const decomposeFunc = (newProductData) => createFunc(newProductData, true)
     const api = this.genericAPI(baseUrl, null, createFunc, decomposeFunc)
+
+    // Wrap old update/save/delete methods to clear cache
+    const productUpdate = api.update
+    const productSave = api.save
+    const productDelete = api.delete
+    api.update = async (product) => {
+      const result = await productUpdate(product)
+      this.cache.clear('product')
+      return result
+    }
+    api.save = async (product) => {
+      const result = await productSave(product)
+      this.cache.clear('product')
+      return result
+    }
+    api.delete = async (product) => {
+      const result = await productDelete(product)
+      this.cache.clear('product')
+      return result
+    }
+
+    api.getList = async (params = {}) => {
+      // Check cache for this item type and params
+      let products = this.cache.get('product', params)
+      if (!products) {
+        products = await this.axios
+          .get(baseUrl, { params })
+          .then((res) => {
+            // Cache raw data
+            this.cache.add('product', params, res.data)
+            return Promise.all(res.data.map((productData) => createFunc(productData)))
+          })
+          .catch((err) => {
+            throw new Error(err)
+          })
+      } else {
+        // Convert raw data to objects
+        products = products.map((productData) => createFunc(productData))
+      }
+      return products || []
+    }
+
     api.objectCodeCategories = () => ['Technical Services', 'Laboratory Consumables', 'Animal Per Diem Charges']
     return api
   }
@@ -951,6 +1165,12 @@ export default class IFXAPIService {
         .get(url, { params })
         .then((res) => res.data.map((productUsageData) => createFunc(productUsageData)))
     }
+    api.getLinkForProductUsage = (productUsage, router) => {
+      if (productUsage) {
+        return router.resolve({ name: 'product-usage-detail', params: { id: productUsage.id } }).href
+      }
+      return null
+    }
     return api
   }
 
@@ -968,7 +1188,6 @@ export default class IFXAPIService {
     }
     api.isFacilityWithDates = (facility_name) => {
       const result = ['Center for Brain Science Neuroimaging'].includes(facility_name)
-      console.log(`result of date check is ${result}`)
       return result
     }
     return api
@@ -993,8 +1212,9 @@ export default class IFXAPIService {
     const decomposeFunc = (billingRecord) => createFunc(billingRecord, true)
     const api = this.genericAPI(baseURL, null, createFunc, decomposeFunc)
 
-    api.getList = async (invoice_prefix, month = null, year = null, organization = null) => {
-      const params = { invoice_prefix, month, year, organization }
+    api.getList = async (invoice_prefix, month = null, year = null, organization = null, extraParams = null) => {
+      const extra = extraParams && typeof extraParams === 'object' ? extraParams : {}
+      const params = { ...extra, invoice_prefix, month, year, organization }
       const url = this.urls.BILLING_RECORD_LIST
       return this.axios.get(url, { params }).then((res) => Promise.all(res.data.map((data) => createFunc(data))))
     }
@@ -1197,6 +1417,17 @@ export default class IFXAPIService {
     }
     const decomposeFunc = (newProductRateBillingSummaryData) => createFunc(newProductRateBillingSummaryData, true)
     return this.genericAPI(baseURL, ProductRateBillingSummary, createFunc, decomposeFunc)
+  }
+
+  get productBillingSummary() {
+    const baseURL = this.urls.GET_SUMMARY_BY_PRODUCT
+    const createFunc = (productBillingSummaryData, decompose = false) => {
+      const newProductBillingSummaryData = cloneDeep(productBillingSummaryData) || {}
+      // If decomposing, do not create a new object
+      return decompose ? newProductBillingSummaryData : new ProductBillingSummary(newProductBillingSummaryData)
+    }
+    const decomposeFunc = (newProductBillingSummaryData) => createFunc(newProductBillingSummaryData, true)
+    return this.genericAPI(baseURL, ProductBillingSummary, createFunc, decomposeFunc)
   }
 
   getLabChargeHistory(facility, startMonth, startYear, endMonth, endYear) {

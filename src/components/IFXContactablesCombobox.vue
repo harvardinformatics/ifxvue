@@ -19,22 +19,18 @@
       :error-messages='errorMessage'
       no-data-text="No new results match that query."
       :class="{'required': required}"
-      return-object
+      :loading="loading"
     >
       <!-- Display the icons in different colors, based on their contactable type -->
       <template v-slot:item="{ props, item }">
-        <v-list-item v-bind="props">
-          <template v-slot:prepend>
-            <v-icon :color="item.raw.color">{{ item.raw.icon }}</v-icon>
-          </template>
-        </v-list-item>
+        <v-icon v-if="item.raw.icon" :color="item.raw.color">{{item.raw.icon}}</v-icon>
+        <v-list-item v-bind="props" v-if="item.raw.text" v-text="item.raw.text"></v-list-item>
+        <v-list-item v-bind="props" v-else v-text="item.raw"></v-list-item>
       </template>
       <template v-slot:chip="{ props, item }">
-        <v-chip v-bind="props" closable>
-          <template v-slot:prepend>
-            <v-icon :color="item.raw.color">{{ item.raw.icon }}</v-icon>
-          </template>
-          {{ item.raw.label }}
+        <v-chip v-bind="props" closable @click:close="removeFromSelected(item.raw)">
+          <v-icon v-if="item.raw.icon" :color="item.raw.color" class="mr-2">{{item.raw.icon}}</v-icon>
+          <span>{{ item.raw.text || item.raw.label || item.raw.name || item.raw }}</span>
         </v-chip>
       </template>
     </v-combobox>
@@ -75,6 +71,11 @@ export default {
     modelValue: {
       type: Array,
       required: true,
+    },
+    loading: {
+      type: Boolean,
+      required: false,
+      default: false
     }
   },
   data() {
@@ -88,10 +89,20 @@ export default {
   methods: {
     ...mapActions(['showMessage']),
     getItemText(item) {
-      return item.text
+      if (item.text) return item.text
+      if (item.label) return item.label
+      if (item.name) return item.name
+      if (typeof item === 'string') return item
+      return String(item)
     },
     getItemValue(item) {
       return item
+    },
+    removeFromSelected(item) {
+      const index = this.selected.findIndex((i) => i.id === item.id)
+      if (index !== -1) {
+        this.selected.splice(index, 1)
+      }
     },
     handleChange() {
       this.$emit('update:modelValue', this.selected)

@@ -4,7 +4,7 @@
 export default {
   name: 'IFXRequestCommentList',
   props: {
-    request: Object,
+    request: Object
   },
   data() {
     return {}
@@ -17,100 +17,90 @@ export default {
         data.text = text
       }
       this.$emit('update', data)
-    },
-  },
+    }
+  }
 }
 </script>
 <template>
   <v-container>
-    <v-layout row align-center>
-      <v-flex grow>
-        <v-layout row wrap>
-          <v-flex xs12 v-for="(requestComment, index) in request.requestComments" :key="requestComment.id">
-            <v-layout row wrap justify-start align-center>
-              <v-flex v-if="requestComment.id" xs12 md8 class="request-comment">
-                <span v-html="requestComment.text"></span>
-              </v-flex>
-              <v-flex v-else xs12 md7 class="request-comment">
-                <v-textarea
-                  v-model="request.requestComments[index].text"
-                  auto-grow
-                  clearable
-                  rows="3"
-                  solo
-                ></v-textarea>
-              </v-flex>
-              <v-flex v-if="requestComment.id" xs10 shrink md3 class="request-author" align-content-end>
-                <span>{{ requestComment.author }}</span>
-                &nbsp;
+    <v-row class="flex-column">
+      <v-col cols="12" v-for="(requestComment, index) in request.requestComments" :key="requestComment.id">
+        <v-row justify="start" align="center">
+          <v-col v-if="requestComment.id" cols="12" md="8" class="request-comment">
+            <span v-html="requestComment.text"></span>
+          </v-col>
+          <v-col v-else cols="12" md="7" class="request-comment">
+            <v-textarea
+              v-model="request.requestComments[index].text"
+              auto-grow
+              clearable
+              rows="3"
+              solo
+            >
+            </v-textarea>
+          </v-col>
+          <v-col v-if="requestComment.id" cols="10" md="3" class="request-author">
+            <v-row justify="start" align="center">
+              <v-col>
                 <span style="white-space: nowrap;">{{ $humanDatetime(requestComment.created) }}</span>
-              </v-flex>
-              <v-flex v-if="requestComment.id">
+              </v-col>
+              <v-col>
                 <v-tooltip top>
-                  <template v-slot:activator="{ on }">
-                    <v-btn
-                      v-on="on"
-                      fab
-                      small
-                      text
+                  <template v-slot:activator="{ props }">
+                    <v-btn v-bind="props" size="small"
+                      variant="text"
                       class="item-delete"
-                      color="error"
                       @click="request.requestComments.splice(index, 1) && updateRequestComment(index)"
-                    >
-                      <v-icon dark>clear</v-icon>
-                    </v-btn>
-                  </template>
-                  <span>Remove comment</span>
-                </v-tooltip>
-              </v-flex>
-              <v-flex v-else>
-                <v-tooltip top>
-                  <template v-slot:activator="{ on }">
-                    <v-btn
-                      v-on="on"
-                      fab
-                      small
-                      text
-                      class="item-save"
-                      color="green"
-                      @click="updateRequestComment(index, request.requestComments[index].text)"
-                    >
-                      <v-icon dark>done</v-icon>
-                    </v-btn>
-                  </template>
-                  <span>Save comment</span>
-                </v-tooltip>
-                <v-tooltip top>
-                  <template v-slot:activator="{ on }">
-                    <v-btn
-                      v-on="on"
-                      fab
-                      small
-                      text
-                      class="item-delete"
+                      icon="mdi-close"
                       color="error"
-                      @click="request.requestComments.splice(index, 1)"
                     >
-                      <v-icon dark>clear</v-icon>
                     </v-btn>
                   </template>
                   <span>Remove comment</span>
                 </v-tooltip>
-              </v-flex>
-            </v-layout>
-          </v-flex>
-        </v-layout>
-      </v-flex>
-    </v-layout>
+              </v-col>
+              <v-col>&nbsp;</v-col>
+            </v-row>
+          </v-col>
+          <v-col v-if="!requestComment.id">
+            <v-tooltip top>
+              <template v-slot:activator="{ props }">
+                <v-btn v-bind="props" size="small"
+                  class="item-save"
+                  color="green"
+                  @click="updateRequestComment(index, request.requestComments[index].text)"
+                  icon="mdi-check"
+                  variant="text"
+                >
+                </v-btn>
+              </template>
+              <span>Save comment</span>
+            </v-tooltip>
+            <v-tooltip top>
+              <template v-slot:activator="{ props }">
+                <v-btn v-bind="props" size="small"
+                  class="item-delete"
+                  color="error"
+                  @click="request.requestComments.splice(index, 1)"
+                  icon="mdi-close"
+                  variant="text"
+                >
+                </v-btn>
+              </template>
+              <span>Remove comment</span>
+            </v-tooltip>
+          </v-col>
+        </v-row>
+      </v-col>
+    </v-row>
   </v-container>
 </template>
 <style>
-.request-comment {
-  color: #00796b;
-  font-size: larger;
-  margin: 0em;
-}
-.request-author {
-  font-style: italic;
-}
+  .request-comment {
+    color: #00796B;
+    margin: 0em;
+  }
+  .request-author {
+    font-style: italic;
+  }
 </style>

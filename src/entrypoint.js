@@ -111,6 +111,7 @@ import IFXProductUsageCreateEdit from '@/components/productUsage/IFXProductUsage
 import IFXProductUsageMixin from '@/components/productUsage/IFXProductUsageMixin'
 
 // Billing
+import BillingRecord from '@/components/billingRecord/IFXBillingRecord'
 import IFXBillingRecordList from '@/components/billingRecord/IFXBillingRecordList'
 import IFXBillingRecordListDecimal from '@/components/billingRecord/IFXBillingRecordListDecimal'
 import IFXBillingRecords from '@/components/billingRecord/IFXBillingRecords'
@@ -138,8 +139,17 @@ import mailing from '@/vuex/mailing'
 // Calendars
 import IFXCalendarList from '@/components/calendar/IFXCalendarList'
 
+// Month Date Picker
+import IFXMonthYearDatePicker from '@/components/IFXMonthYearDatePicker'
+
+// Date Input
+import IFXDateInput from '@/components/IFXDateInput'
+
 // Channel Subscriptions
 import IFXSubscriptionList from '@/components/subscription/IFXSubscriptionList'
+import IFXLogChannelList from '@/components/channel/IFXLogChannelList'
+import IFXLogChannelCreateEdit from '@/components/channel/IFXLogChannelCreateEdit'
+import IFXLogChannelDetail from '@/components/channel/IFXLogChannelDetail'
 
 // Account Request
 import IFXAccountRequestDetail from '@/components/request/IFXAccountRequestDetail'
@@ -162,6 +172,7 @@ import IFXDisplayEnteredAffiliation from '@/components/request/IFXDisplayEntered
 import IFXDisplaySimpleText from '@/components/request/IFXDisplaySimpleText'
 import IFXRequestCommentList from '@/components/request/IFXRequestCommentList'
 import IFXRequestList from '@/components/request/IFXRequestList'
+import IFXDisplayBillingContact from '@/components/request/IFXDisplayBillingContact'
 
 // These components/mixins must be import individually in host application
 export {
@@ -243,6 +254,7 @@ export {
   IFXProductUsageCreateEdit,
   IFXProductUsageList,
   IFXPageActionBar,
+  BillingRecord,
   IFXBillingRecordList,
   IFXBillingRecordListDecimal,
   IFXBillingRecords,
@@ -269,11 +281,15 @@ export {
   IFXDisplayAffiliations,
   IFXDisplayEnteredAffiliation,
   IFXDisplaySimpleText,
+  IFXDisplayBillingContact,
   IFXRequestCommentList,
   IFXRequestList,
   IFXLabBillingSummaryList,
   IFXGenericBillingSummaryList,
   IFXSubscriptionList,
+  IFXLogChannelList,
+  IFXLogChannelCreateEdit,
+  IFXLogChannelDetail,
 }
 
 
@@ -282,10 +298,12 @@ export const ifxcomponents = {
   IFXButton,
   IFXTooltip,
   IFXNotFound,
+  IFXDateInput,
   IFXForbidden,
   IFXPageHeader,
   IFXDataTableCell,
   IFXPageErrorDisplay,
+  IFXMonthYearDatePicker,
 }
 export const ifxmodules = {
   message,

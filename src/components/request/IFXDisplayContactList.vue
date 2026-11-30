@@ -1,21 +1,21 @@
 <script>
 export default {
   name: 'IFXDisplayContactList',
-  props: ['data'],
+  props: [
+    'data'
+  ]
 }
 </script>
 <template>
-  <v-layout column>
-    <v-flex>
-      <v-layout row v-for="contact in data" :key="contact.contact.detail">
-        <v-flex xs4>
-          {{ contact.role }}
-        </v-flex>
-        <v-flex>
-          {{ contact.contact.detail }}
-        </v-flex>
-      </v-layout>
-    </v-flex>
-  </v-layout>
+  <v-row v-for="contact in data" :key="contact.contact.detail" density="compact" class="pt-1">
+    <v-col class="ar-field-label">
+      {{contact.role}}
+    </v-col>
+    <v-col class="ar-field-value">
+      {{contact.contact.detail}}
+    </v-col>
+  </v-row>
 </template>
-<style scoped></style>
+<style scoped>
+
+</style>

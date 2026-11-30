@@ -34,17 +34,19 @@ export default {
   data() {
     return {
       includeDisabled: this.$api.storage.getItem('UserListIncludeDisabled') || false,
+      usersOnly: this.$api.storage.getItem('UserListUsersOnly') || false,
       mailFab: false,
       recipientField: '',
       authorizationUpdating: false,
       authorizationUpdateMessage: '',
       authorizationMessageType: 'info',
+      tableKey: 0, // Used to force re-render of the table
     }
   },
   methods: {
     async getSetItems() {
       try {
-        this.items = await this.$api.user.getList({ include_disabled: this.includeDisabled })
+        this.items = await this.$api.user.getList({ include_disabled: this.includeDisabled, users_only: this.usersOnly })
       } catch (error) {
         this.showMessage(error)
       }
@@ -106,8 +108,21 @@ export default {
   },
   watch: {
     includeDisabled(val) {
+      this.isLoading = true
+      this.tableKey += 1
       this.$api.storage.setItem('UserListIncludeDisabled', val)
-      this.getSetItems()
+      this.getSetItems().finally(() => {
+        this.isLoading = false
+      })
+    },
+    usersOnly(val) {
+      this.isLoading = true
+      this.tableKey += 1
+      console.log('usersOnly changed to', val)
+      this.$api.storage.setItem('UserListUsersOnly', val)
+      this.getSetItems().finally(() => {
+        this.isLoading = false
+      })
     },
   },
 }
@@ -118,13 +133,16 @@ export default {
       <template #title>{{ listTitle }}</template>
       <template #actions>
         <v-row no-wrap align="center">
-          <v-col cols="auto">
+          <v-col>
             <IFXSearchField v-model:search="search" />
           </v-col>
-          <v-col cols="auto">
-            <v-checkbox label="Include disabled" v-model="includeDisabled" density="compact" hide-details></v-checkbox>
+          <v-col>
+            <v-checkbox hide-details class="action-item" label="Include disabled" v-model="includeDisabled"></v-checkbox>
           </v-col>
           <v-col>
+            <v-checkbox hide-details class="action-item" label="Users only" v-model="usersOnly"></v-checkbox>
+          </v-col>
+          <v-col class="flex-grow-0 flex-shrink-1">
             <IFXMailButton
               v-model="recipientField"
               :disabled="!selected.length"
@@ -132,7 +150,7 @@ export default {
               @update:modelValue="composeEmail()"
             ></IFXMailButton>
           </v-col>
-          <v-col>
+          <v-col class="flex-grow-0 flex-shrink-1">
             <v-tooltip location="top">
               <template v-slot:activator="{ props }">
                 <v-btn v-bind="props" size="small" icon @click="updateAuthorizations()" color="secondary">
@@ -142,15 +160,41 @@ export default {
               <span>Update Expense code / PO authorizations</span>
             </v-tooltip>
           </v-col>
-          <v-col v-if="buttons && buttons.length" class="d-flex flex-row flex-nowrap">
-            <v-tooltip location="top" v-for="(button, index) in buttons" :key="index">
-              <template v-slot:activator="{ props }">
-                <v-btn v-bind="props" size="small" icon @click="button.action(selected)" color="primary" :disabled="!selected.length" class="ml-2">
-                  <v-icon>{{button.icon}}</v-icon>
-                </v-btn>
-              </template>
-              <span>{{ button.tooltip}}</span>
-            </v-tooltip>
+          <!-- <v-col>
+            <v-row density="compact">
+              <v-col>
+                <IFXMailButton
+                  v-model="recipientField"
+                  :disabled="!selected.length"
+                  toolTip="Email selected users"
+                  @update:modelValue="composeEmail()"
+                ></IFXMailButton>
+              </v-col>
+              <v-col>
+                <v-tooltip location="top">
+                  <template v-slot:activator="{ props }">
+                    <v-btn v-bind="props" size="small" icon @click="updateAuthorizations()" color="secondary">
+                      <v-icon>mdi-shield-check</v-icon>
+                    </v-btn>
+                  </template>
+                  <span>Update Expense code / PO authorizations</span>
+                </v-tooltip>
+              </v-col>
+            </v-row>
+          </v-col> -->
+          <v-col v-if="buttons && buttons.length">
+            <v-row class="d-flex flex-row flex-nowrap" density="compact">
+              <v-col v-for="(button, index) in buttons" :key="index" cols="auto">
+                <v-tooltip location="top">
+                  <template v-slot:activator="{ props }">
+                    <v-btn v-bind="props" size="small" icon @click="button.action(selected)" color="primary" :disabled="!selected.length" class="ml-2">
+                      <v-icon>{{button.icon}}</v-icon>
+                    </v-btn>
+                  </template>
+                  <span>{{ button.tooltip}}</span>
+                </v-tooltip>
+              </v-col>
+            </v-row>
           </v-col>
         </v-row>
       </template>
@@ -160,7 +204,7 @@ export default {
         <v-progress-linear indeterminate color="primary"></v-progress-linear>
       </v-col>
       <v-col v-else-if="authorizationUpdateMessage">
-        <v-alert dismissible :type="authorizationMessageType" border="left" elevation="2" colored-border>
+        <v-alert closable :type="authorizationMessageType" border="start" elevation="2">
           <span v-html="authorizationUpdateMessage"></span>
         </v-alert>
       </v-col>
@@ -173,6 +217,7 @@ export default {
           v-model:selected="selected"
           :itemType="itemType"
           :loading="isLoading"
+          :key="tableKey"
         >
           <template v-for="header in computedHeaders.filter(h => h.namedSlot)" :key="header.key" #[header.key]="{ item }">
             <slot :name="header.key" :item="item"></slot>
