@@ -32,6 +32,7 @@ export default {
       emailAddresses: [],
       items: [],
       search: '',
+      errorMessage: '',
     }
   },
   async mounted() {
@@ -82,6 +83,7 @@ export default {
         })
         .catch((error) => {
           this.$emit('error', error)
+          this.errorMessage = error || 'An error occurred'
         })
     },
     maxWidth() {
@@ -124,8 +126,8 @@ export default {
   <v-dialog v-model="isActiveLocal" :max-width="maxWidth()" persistent>
     <v-card>
       <v-card-title class="headline">Request Expense Code</v-card-title>
-      <v-card-subtitle class="text-subtitle-1">
-        {{ `Request an Expense Code from the lab manager(s) for ${organization.name}` }}
+      <v-card-subtitle class="text-subtitle-1 subtitle-wrap text-break">
+        Enter the email address(es) of the lab manager(s) for {{ organization.name }}
       </v-card-subtitle>
       <v-card-text>
         <v-combobox
@@ -135,16 +137,17 @@ export default {
           item-value="detail"
           v-model:search-input="search"
           @change="clearSearch"
-          :label="$capitalizeFirstLetter(label)"
+          label="Email addresses"
           chips
           clearable
           multiple
           hide-selected
           item-disabled="false"
           :menu-props="{ closeOnContentClick: true }"
-          :required="true"
+          required
           :error-messages="errorMessage"
-          :class="{ required: required }"
+          class="required"
+          :hide-no-data="false"
         >
           <template #item="{ item, props }">
             <v-list-item v-bind="props">
@@ -163,7 +166,7 @@ export default {
             </v-chip>
             <v-chip v-else closable @click:close="removeRecipient(item.raw)">{{ item.raw }}</v-chip>
           </template>
-          <template v-slot:no-data>
+          <template #no-data>
             <v-list-item>
               <p>
                 Enter an email address and press
@@ -187,4 +190,9 @@ export default {
   </v-dialog>
 </template>
 
-<style scoped lang="scss"></style>
+<style scoped lang="css">
+.subtitle-wrap {
+  white-space: normal;
+  text-overflow: clip;
+}
+</style>
