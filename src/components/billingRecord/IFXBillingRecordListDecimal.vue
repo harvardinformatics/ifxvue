@@ -1024,7 +1024,7 @@ export default {
                     type="csv"
                     :escapeCsv="true"
                   >
-                    <IFXButton :disabled="isLoading" size="small" class="download-btn" btnType="download"></IFXButton>
+                    <IFXButton :disabled="isLoading" small class="download-btn" btnType="download"></IFXButton>
                   </download-excel>
                 </div>
               </template>
