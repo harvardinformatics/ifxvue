@@ -609,10 +609,10 @@ export default {
     async deleteSelectedBillingRecords() {
       this.updating = true
       let successCount = 0
-      for (let i = 0; i < this.selected.length; i++) {
+      for (let i = 0; i < this.selectedItemObjects.length; i++) {
         try {
-          await this.$api.billingRecord.delete(this.selectedItemObjects[i])
-          this.items = this.items.filter((item) => !(item.id === this.selected[i]))
+          await this.$api.billingRecord.delete(this.selectedItemObjects[i].id)
+          this.items = this.items.filter((item) => !(item.id === this.selectedItemObjects[i].id))
           successCount++
         } catch (error) {
           const message = this.getErrorMessage(error)
@@ -620,6 +620,7 @@ export default {
         }
       }
       this.showMessage(`Successfully deleted ${successCount} billing record(s)`)
+      this.selectedItemObjects = []
       this.selected = []
 
       this.isLoading = false
@@ -1090,7 +1091,7 @@ export default {
               <template v-slot:activator="{ props }">
                 <div v-bind="props">
                   <v-btn
-                    :disabled="selected.length == 0 || !billingRecordsAreInitOrPending(selected)"
+                    :disabled="selected.length == 0 || !billingRecordsAreInitOrPending(selectedItemObjects)"
                     icon
                     size="small"
                     color="red"
@@ -1316,7 +1317,7 @@ export default {
                   <v-row class="records-container">
                     <v-col cols="12">
                       <ul class="text-body-1">
-                        <li v-for="record in selected" :key="record.id">
+                        <li v-for="record in selectedItemObjects" :key="record.id">
                           <div class="font-weight-medium mr-3">
                             Billing Record #{{ record.id }}
                             <span class="font-weight-regular">({{ record.account.name }})"</span>

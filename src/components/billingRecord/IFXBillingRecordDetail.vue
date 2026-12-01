@@ -292,7 +292,7 @@ export default {
         <v-col sm="2">
           <h3>State</h3>
         </v-col>
-        <v-btn icon="mdi-menu-right" size="small" @click="toggleState" class="expand-icon" v-if="hasMultipleTransactions">
+        <v-btn icon="mdi-menu-right" variant="flat" size="small" @click="toggleState" class="expand-icon" v-if="hasMultipleTransactions">
         </v-btn>
         <span class="ml-1">{{ item.currentState }}</span>
       </v-row>
@@ -370,7 +370,7 @@ export default {
   </v-container>
 </template>
 
-<style scoped lang="scss">
+<style scoped lang="css">
 .message-text {
   font-size: smaller;
   font-style: italic;
