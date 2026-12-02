@@ -77,98 +77,107 @@ export default {
       <template #content>{{ description }}</template>
     </IFXPageHeader>
     <v-container>
-      <v-form v-model="isValid" :ref="formName">
-        <v-row>
-          <v-col>
-            <v-text-field
-              v-model="item.name"
-              label="Name"
-              data-cy="name"
-              :rules="formRules.generic"
-              :error-messages="errors.name"
-              required
-              class="required"
-            ></v-text-field>
-          </v-col>
-          <v-col>
-            <v-select
-              v-model="item.rank"
-              label="Rank"
-              data-cy="rank"
-              :rules="formRules.generic"
-              :error-messages="errors.rank"
-              :items="apiRef.validRanks"
-              item-title="text"
-              item-value="value"
-              required
-              class="required"
-            ></v-select>
-          </v-col>
-          <v-col>
-            <v-text-field
-              v-model="item.orgTree"
-              label="Org tree"
-              data-cy="org-tree"
-              :rules="formRules.generic"
-              :error-messages="errors.org_tree"
-              required
-              class="required"
-            ></v-text-field>
-          </v-col>
-        </v-row>
-        <v-row>
-          <v-col>
-            <v-text-field
-              v-model="item.customerId"
-              label="Accounts Receivable Customer Number"
-              data-cy="customer-id"
-              :error-messages="errors.application_key"
-            >
-            </v-text-field>
-          </v-col>
-          <v-col>
-            <v-text-field
-              v-model="item.addressId"
-              label="Accounts Receivable Address ID"
-              data-cy="address-id"
-            >
-            </v-text-field>
-          </v-col>
-        </v-row>
-        <v-row v-if="item.id">
-          <v-col>
-            <IFXItemSelectList title="Users" v-model:items="item.users" :getEmptyItem="$api.organizationUser.create">
-              <template #default="{ item }">
-                <IFXSelectableUser :allItems="allUsers" :item="item" :errors="errors" />
-              </template>
-            </IFXItemSelectList>
-          </v-col>
-        </v-row>
-        <v-row v-if="item.id">
-          <v-col>
-            <IFXItemSelectList
-              title="Contacts"
-              v-model:items="item.contacts"
-              :getEmptyItem="$api.organizationContact.create"
-            >
-              <template #default="{ item }">
-                <IFXSelectableContact
-                  :allItems="allContacts"
-                  :item="item"
-                  :errors="errors"
-                  @check-valid-form="checkValidForm()"
-                />
-              </template>
-            </IFXItemSelectList>
-          </v-col>
-        </v-row>
-        <v-row justify="end">
-          <v-col class="flex flex-grow-1 flex-grow-0">&nbsp;</v-col>
-          <v-col>
-            <IFXPageActionBar btnType="submit" :disabled="!isSubmittable" @action="submit" :submitting="submitting" />
-          </v-col>
-        </v-row>
-      </v-form>
+      <v-row v-if="errors && errors.non_field_errors">
+        <v-col>
+          <v-alert colored-border elevation="2" closable :value="true" type="error">{{ errors.non_field_errors }}</v-alert>
+        </v-col>
+      </v-row>
+      <v-row>
+        <v-col>
+          <v-form v-model="isValid" :ref="formName">
+            <v-row>
+              <v-col>
+                <v-text-field
+                  v-model="item.name"
+                  label="Name"
+                  data-cy="name"
+                  :rules="formRules.generic"
+                  :error-messages="errors.name"
+                  required
+                  class="required"
+                ></v-text-field>
+              </v-col>
+              <v-col>
+                <v-select
+                  v-model="item.rank"
+                  label="Rank"
+                  data-cy="rank"
+                  :rules="formRules.generic"
+                  :error-messages="errors.rank"
+                  :items="apiRef.validRanks"
+                  item-title="text"
+                  item-value="value"
+                  required
+                  class="required"
+                ></v-select>
+              </v-col>
+              <v-col>
+                <v-text-field
+                  v-model="item.orgTree"
+                  label="Org tree"
+                  data-cy="org-tree"
+                  :rules="formRules.generic"
+                  :error-messages="errors.org_tree"
+                  required
+                  class="required"
+                ></v-text-field>
+              </v-col>
+            </v-row>
+            <v-row>
+              <v-col>
+                <v-text-field
+                  v-model="item.customerId"
+                  label="Accounts Receivable Customer Number"
+                  data-cy="customer-id"
+                  :error-messages="errors.application_key"
+                >
+                </v-text-field>
+              </v-col>
+              <v-col>
+                <v-text-field
+                  v-model="item.addressId"
+                  label="Accounts Receivable Address ID"
+                  data-cy="address-id"
+                >
+                </v-text-field>
+              </v-col>
+            </v-row>
+            <v-row v-if="item.id">
+              <v-col>
+                <IFXItemSelectList title="Users" v-model:items="item.users" :getEmptyItem="$api.organizationUser.create">
+                  <template #default="{ item }">
+                    <IFXSelectableUser :allItems="allUsers" :item="item" :errors="errors" />
+                  </template>
+                </IFXItemSelectList>
+              </v-col>
+            </v-row>
+            <v-row v-if="item.id">
+              <v-col>
+                <IFXItemSelectList
+                  title="Contacts"
+                  v-model:items="item.contacts"
+                  :getEmptyItem="$api.organizationContact.create"
+                >
+                  <template #default="{ item }">
+                    <IFXSelectableContact
+                      :allItems="allContacts"
+                      :item="item"
+                      :errors="errors"
+                      @check-valid-form="checkValidForm()"
+                    />
+                  </template>
+                </IFXItemSelectList>
+              </v-col>
+            </v-row>
+            <v-row justify="end">
+              <v-col class="flex flex-grow-1 flex-grow-0">&nbsp;</v-col>
+              <v-col>
+                <IFXPageActionBar btnType="submit" :disabled="!isSubmittable" @action="submit" :submitting="submitting" />
+              </v-col>
+            </v-row>
+          </v-form>
+        </v-col>
+      </v-row>
     </v-container>
   </v-container>
 </template>

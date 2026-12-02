@@ -208,7 +208,7 @@ export default {
             </v-tooltip>
           </v-col>
           <v-col>
-            <IFXButton size="small" btnType="add" @action="navigateToItemCreate" />
+            <IFXButton small btnType="add" @action="navigateToItemCreate" />
           </v-col>
         </v-row>
       </template>
