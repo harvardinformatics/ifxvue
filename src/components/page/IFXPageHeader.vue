@@ -71,7 +71,7 @@ export default {
     <v-col class="pt-0 mb-3">
       <v-row v-if="hasNextQueryParam">
         <v-col class="px-0">
-          <div @click.prevent="$router.back()" class="d-flex align-center text-blue-darken-2 pointer">
+          <div @click.prevent="$router.back()" class="d-flex align-center text-blue-darken-2 pointer pb-3">
             <v-icon class="mr-1 text-blue-darken-2" :class="backArrowClass">mdi-arrow-left</v-icon>
             <span class="text-body-1 text-md-h6 font-weight-medium no-line-height">Back</span>
           </div>
