@@ -305,7 +305,7 @@ export default {
       </v-col>
     </v-row>
     <v-divider class="my-3 ml-2"></v-divider>
-    <v-row dense class="ml-2">
+    <v-row dense class="ml-2 mb-3">
       <v-col>
         <v-row>
           <v-col>
@@ -414,6 +414,7 @@ export default {
           </v-col>
           <v-col v-else><div class="ml-4">No users</div></v-col>
         </v-row>
+        <v-divider class="mt-1 pb-4"/>
         <v-row density="compact">
           <v-col>
             <h2>Contacts</h2>
@@ -443,7 +444,7 @@ export default {
             </div>
           </v-col>
           <div class="w-full" v-if="getContactIndicesByRole(contactGroupName).length !== 0">
-            <v-divider />
+            <v-divider class="dashed"/>
           </div>
         </v-row>
         <slot name="extra-content" :item="item"></slot>
@@ -626,5 +627,9 @@ export default {
 }
 .show-inactive :deep(.v-messages) {
   display: none;
+}
+.dashed {
+  border-style: dashed !important;
+  margin: 4px 2rem;
 }
 </style>
