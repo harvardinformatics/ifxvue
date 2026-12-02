@@ -83,7 +83,9 @@ export default {
         })
         .catch((error) => {
           this.$emit('error', error)
-          this.errorMessage = error || 'An error occurred'
+          const data = error?.response?.data
+          const message = data && typeof data === 'object' ? Object.values(data).join('\n') : data
+          this.errorMessage = String(message || error?.message || error || 'An error occurred')
         })
     },
     maxWidth() {
