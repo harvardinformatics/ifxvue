@@ -21,8 +21,8 @@ export default {
   <v-container fill-height fluid>
     <v-row>
       <v-col>
-        <h1 class="text-h1 font-weight-medium forbidden pb-3">Forbidden</h1>
-        <h2 class="text-h2 font-weight-medium msg pb-2">{{ msg }}</h2>
+        <h1 class="text-h3 font-weight-medium forbidden pb-3">Forbidden</h1>
+        <h2 class="text-h5 font-weight-medium msg pb-2">{{ msg }}</h2>
         <slot>
           <p>
             If you think this is an error, please contact
