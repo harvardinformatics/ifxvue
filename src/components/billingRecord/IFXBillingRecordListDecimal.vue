@@ -609,7 +609,7 @@ export default {
     async deleteSelectedBillingRecords() {
       this.updating = true
       let successCount = 0
-      for (let i = 0; i < this.selectedItemObjects.length; i++) {
+      for (let i = this.selectedItemObjects.length - 1; i >= 0; i--) {
         try {
           await this.$api.billingRecord.delete(this.selectedItemObjects[i].id)
           this.items = this.items.filter((item) => !(item.id === this.selectedItemObjects[i].id))
