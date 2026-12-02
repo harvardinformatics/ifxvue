@@ -72,7 +72,7 @@ export default {
       <div class="data-title">{{ title }}</div>
       <IFXButton
         class="add-btn"
-        size="x-small"
+        xSmall
         v-if="!disabled"
         :disabled="!canEdit"
         @action="addItem"
@@ -85,7 +85,7 @@ export default {
         class="delete-btn"
         v-if="!disabled"
         :disabled="!canEdit"
-        size="x-small"
+        xSmall
         @action="removeItem(index)"
         btnType="remove"
       ></IFXButton>

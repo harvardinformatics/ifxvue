@@ -29,7 +29,7 @@ export default {
       currentContact: {},
       contactDialogOpen: false,
       addContactFormIsValid: false,
-      organizationDetailsFormIsValid: false,
+      detailsFormIsValid: false,
       showAddUserModal: false,
       showRevokeUserModal: false,
       showReactivateUserModal: false,
@@ -142,7 +142,7 @@ export default {
     },
     parentNames(item) {
       if (item.parents && item.parents.length) {
-        return item.parents.map((parent) => this.$options.filters.orgNameFromSlug(parent)).join('<br/>')
+        return item.parents.map((parent) => this.$orgNameFromSlug(parent)).join('<br/>')
       }
       return ''
     },
@@ -504,15 +504,6 @@ export default {
       <v-card>
         <v-card-title>
           Change Organization Details
-          <v-spacer></v-spacer>
-          <v-tooltip top>
-            <template v-slot:activator="{ props }">
-              <v-btn icon size="small" @click="showEditDetailModal = false" data-cy="ar-dialog-close" v-bind="props">
-                <v-icon>mdi-close</v-icon>
-              </v-btn>
-            </template>
-            <span>Cancel</span>
-          </v-tooltip>
         </v-card-title>
         <v-card-text class="pb-0">
           <v-form v-model="detailsFormIsValid">

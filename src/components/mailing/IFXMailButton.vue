@@ -74,7 +74,6 @@ export default {
             key="to"
             size="small"
             color="#A4F323"
-            class="mail-btn-circular"
             @click="setRecipientField('to')"
           >
             to:
@@ -83,7 +82,6 @@ export default {
             key="cc"
             size="small"
             color="#86C61D"
-            class="mail-btn-circular"
             @click="setRecipientField('cc')"
           >
             cc:
@@ -92,7 +90,6 @@ export default {
             key="bcc"
             size="small"
             color="#669617"
-            class="mail-btn-circular"
             @click="setRecipientField('bcc')"
           >
             bcc:
