@@ -18376,7 +18376,7 @@ function _sfc_render$1t(_ctx, _cache, $props, $setup, $data, $options) {
       !$props.disabled ? (openBlock(), createBlock(_component_IFXButton, {
         key: 0,
         class: "add-btn",
-        size: "x-small",
+        xSmall: "",
         disabled: !$options.canEdit,
         onAction: $options.addItem,
         btnType: "add"
@@ -18393,7 +18393,7 @@ function _sfc_render$1t(_ctx, _cache, $props, $setup, $data, $options) {
             key: 0,
             class: "delete-btn",
             disabled: !$options.canEdit,
-            size: "x-small",
+            xSmall: "",
             onAction: ($event) => $options.removeItem(index),
             btnType: "remove"
           }, null, 8, ["disabled", "onAction"])) : createCommentVNode("", true),
@@ -18404,7 +18404,7 @@ function _sfc_render$1t(_ctx, _cache, $props, $setup, $data, $options) {
     }), 128))
   ]);
 }
-const IFXItemSelectList = /* @__PURE__ */ _export_sfc(_sfc_main$1t, [["render", _sfc_render$1t], ["__scopeId", "data-v-3f7ae605"]]);
+const IFXItemSelectList = /* @__PURE__ */ _export_sfc(_sfc_main$1t, [["render", _sfc_render$1t], ["__scopeId", "data-v-2ae3e4cd"]]);
 const _sfc_main$1s = {
   name: "IFXItemHistoryDisplay",
   props: {
@@ -20224,15 +20224,33 @@ function _sfc_render$1k(_ctx, _cache, $props, $setup, $data, $options) {
           createTextVNode(toDisplayString(_ctx.listTitle), 1)
         ]),
         actions: withCtx(() => [
-          createVNode(_component_IFXSearchField, {
-            search: _ctx.search,
-            "onUpdate:search": _cache[0] || (_cache[0] = ($event) => _ctx.search = $event)
-          }, null, 8, ["search"]),
-          createVNode(_component_IFXButton, {
-            size: "small",
-            btnType: "add",
-            onAction: _ctx.navigateToItemCreate
-          }, null, 8, ["onAction"])
+          createVNode(VRow, {
+            "no-wrap": "",
+            align: "end"
+          }, {
+            default: withCtx(() => [
+              createVNode(VCol, null, {
+                default: withCtx(() => [
+                  createVNode(_component_IFXSearchField, {
+                    search: _ctx.search,
+                    "onUpdate:search": _cache[0] || (_cache[0] = ($event) => _ctx.search = $event)
+                  }, null, 8, ["search"])
+                ]),
+                _: 1
+              }),
+              createVNode(VCol, { class: "mb-2" }, {
+                default: withCtx(() => [
+                  createVNode(_component_IFXButton, {
+                    small: "",
+                    btnType: "add",
+                    onAction: _ctx.navigateToItemCreate
+                  }, null, 8, ["onAction"])
+                ]),
+                _: 1
+              })
+            ]),
+            _: 1
+          })
         ]),
         _: 1
       }),
@@ -20310,7 +20328,7 @@ function _sfc_render$1k(_ctx, _cache, $props, $setup, $data, $options) {
     _: 1
   });
 }
-const IFXMailingList = /* @__PURE__ */ _export_sfc(_sfc_main$1k, [["render", _sfc_render$1k], ["__scopeId", "data-v-f8240ddb"]]);
+const IFXMailingList = /* @__PURE__ */ _export_sfc(_sfc_main$1k, [["render", _sfc_render$1k], ["__scopeId", "data-v-6a8a7826"]]);
 const _sfc_main$1j = {
   name: "IFXMailButton",
   props: {
@@ -20400,7 +20418,6 @@ function _sfc_render$1j(_ctx, _cache, $props, $setup, $data, $options) {
               key: "to",
               size: "small",
               color: "#A4F323",
-              class: "mail-btn-circular",
               onClick: _cache[1] || (_cache[1] = ($event) => $options.setRecipientField("to"))
             }, {
               default: withCtx(() => [..._cache[6] || (_cache[6] = [
@@ -20412,7 +20429,6 @@ function _sfc_render$1j(_ctx, _cache, $props, $setup, $data, $options) {
               key: "cc",
               size: "small",
               color: "#86C61D",
-              class: "mail-btn-circular",
               onClick: _cache[2] || (_cache[2] = ($event) => $options.setRecipientField("cc"))
             }, {
               default: withCtx(() => [..._cache[7] || (_cache[7] = [
@@ -20424,7 +20440,6 @@ function _sfc_render$1j(_ctx, _cache, $props, $setup, $data, $options) {
               key: "bcc",
               size: "small",
               color: "#669617",
-              class: "mail-btn-circular",
               onClick: _cache[3] || (_cache[3] = ($event) => $options.setRecipientField("bcc"))
             }, {
               default: withCtx(() => [..._cache[8] || (_cache[8] = [
@@ -20443,7 +20458,7 @@ function _sfc_render$1j(_ctx, _cache, $props, $setup, $data, $options) {
     _: 1
   });
 }
-const IFXMailButton = /* @__PURE__ */ _export_sfc(_sfc_main$1j, [["render", _sfc_render$1j], ["__scopeId", "data-v-be449b55"]]);
+const IFXMailButton = /* @__PURE__ */ _export_sfc(_sfc_main$1j, [["render", _sfc_render$1j], ["__scopeId", "data-v-74636a31"]]);
 const IFXMessageMixin = {
   data() {
     return {
@@ -20701,15 +20716,33 @@ function _sfc_render$1g(_ctx, _cache, $props, $setup, $data, $options) {
           createTextVNode(toDisplayString(_ctx.listTitle), 1)
         ]),
         actions: withCtx(() => [
-          createVNode(_component_IFXSearchField, {
-            search: _ctx.search,
-            "onUpdate:search": _cache[0] || (_cache[0] = ($event) => _ctx.search = $event)
-          }, null, 8, ["search"]),
-          createVNode(_component_IFXButton, {
-            size: "small",
-            btnType: "add",
-            onAction: _ctx.navigateToItemCreate
-          }, null, 8, ["onAction"])
+          createVNode(VRow, {
+            "no-wrap": "",
+            align: "end"
+          }, {
+            default: withCtx(() => [
+              createVNode(VCol, null, {
+                default: withCtx(() => [
+                  createVNode(_component_IFXSearchField, {
+                    search: _ctx.search,
+                    "onUpdate:search": _cache[0] || (_cache[0] = ($event) => _ctx.search = $event)
+                  }, null, 8, ["search"])
+                ]),
+                _: 1
+              }),
+              createVNode(VCol, { class: "mb-2" }, {
+                default: withCtx(() => [
+                  createVNode(_component_IFXButton, {
+                    small: "",
+                    btnType: "add",
+                    onAction: _ctx.navigateToItemCreate
+                  }, null, 8, ["onAction"])
+                ]),
+                _: 1
+              })
+            ]),
+            _: 1
+          })
         ]),
         _: 1
       }),
@@ -21596,160 +21629,19 @@ function _sfc_render$1c(_ctx, _cache, $props, $setup, $data, $options) {
       }),
       createVNode(VContainer, null, {
         default: withCtx(() => [
-          createVNode(VForm, {
-            modelValue: _ctx.isValid,
-            "onUpdate:modelValue": _cache[8] || (_cache[8] = ($event) => _ctx.isValid = $event),
-            ref: $data.formName
-          }, {
+          _ctx.errors && _ctx.errors.non_field_errors ? (openBlock(), createBlock(VRow, { key: 0 }, {
             default: withCtx(() => [
-              createVNode(VRow, null, {
+              createVNode(VCol, null, {
                 default: withCtx(() => [
-                  createVNode(VCol, null, {
+                  createVNode(VAlert, {
+                    "colored-border": "",
+                    elevation: "2",
+                    closable: "",
+                    value: true,
+                    type: "error"
+                  }, {
                     default: withCtx(() => [
-                      createVNode(VTextField, {
-                        modelValue: _ctx.item.name,
-                        "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => _ctx.item.name = $event),
-                        label: "Name",
-                        "data-cy": "name",
-                        rules: _ctx.formRules.generic,
-                        "error-messages": _ctx.errors.name,
-                        required: "",
-                        class: "required"
-                      }, null, 8, ["modelValue", "rules", "error-messages"])
-                    ]),
-                    _: 1
-                  }),
-                  createVNode(VCol, null, {
-                    default: withCtx(() => [
-                      createVNode(VSelect, {
-                        modelValue: _ctx.item.rank,
-                        "onUpdate:modelValue": _cache[1] || (_cache[1] = ($event) => _ctx.item.rank = $event),
-                        label: "Rank",
-                        "data-cy": "rank",
-                        rules: _ctx.formRules.generic,
-                        "error-messages": _ctx.errors.rank,
-                        items: _ctx.apiRef.validRanks,
-                        "item-title": "text",
-                        "item-value": "value",
-                        required: "",
-                        class: "required"
-                      }, null, 8, ["modelValue", "rules", "error-messages", "items"])
-                    ]),
-                    _: 1
-                  }),
-                  createVNode(VCol, null, {
-                    default: withCtx(() => [
-                      createVNode(VTextField, {
-                        modelValue: _ctx.item.orgTree,
-                        "onUpdate:modelValue": _cache[2] || (_cache[2] = ($event) => _ctx.item.orgTree = $event),
-                        label: "Org tree",
-                        "data-cy": "org-tree",
-                        rules: _ctx.formRules.generic,
-                        "error-messages": _ctx.errors.org_tree,
-                        required: "",
-                        class: "required"
-                      }, null, 8, ["modelValue", "rules", "error-messages"])
-                    ]),
-                    _: 1
-                  })
-                ]),
-                _: 1
-              }),
-              createVNode(VRow, null, {
-                default: withCtx(() => [
-                  createVNode(VCol, null, {
-                    default: withCtx(() => [
-                      createVNode(VTextField, {
-                        modelValue: _ctx.item.customerId,
-                        "onUpdate:modelValue": _cache[3] || (_cache[3] = ($event) => _ctx.item.customerId = $event),
-                        label: "Accounts Receivable Customer Number",
-                        "data-cy": "customer-id",
-                        "error-messages": _ctx.errors.application_key
-                      }, null, 8, ["modelValue", "error-messages"])
-                    ]),
-                    _: 1
-                  }),
-                  createVNode(VCol, null, {
-                    default: withCtx(() => [
-                      createVNode(VTextField, {
-                        modelValue: _ctx.item.addressId,
-                        "onUpdate:modelValue": _cache[4] || (_cache[4] = ($event) => _ctx.item.addressId = $event),
-                        label: "Accounts Receivable Address ID",
-                        "data-cy": "address-id"
-                      }, null, 8, ["modelValue"])
-                    ]),
-                    _: 1
-                  })
-                ]),
-                _: 1
-              }),
-              _ctx.item.id ? (openBlock(), createBlock(VRow, { key: 0 }, {
-                default: withCtx(() => [
-                  createVNode(VCol, null, {
-                    default: withCtx(() => [
-                      createVNode(_component_IFXItemSelectList, {
-                        title: "Users",
-                        items: _ctx.item.users,
-                        "onUpdate:items": _cache[5] || (_cache[5] = ($event) => _ctx.item.users = $event),
-                        getEmptyItem: _ctx.$api.organizationUser.create
-                      }, {
-                        default: withCtx(({ item }) => [
-                          createVNode(_component_IFXSelectableUser, {
-                            allItems: $data.allUsers,
-                            item,
-                            errors: _ctx.errors
-                          }, null, 8, ["allItems", "item", "errors"])
-                        ]),
-                        _: 1
-                      }, 8, ["items", "getEmptyItem"])
-                    ]),
-                    _: 1
-                  })
-                ]),
-                _: 1
-              })) : createCommentVNode("", true),
-              _ctx.item.id ? (openBlock(), createBlock(VRow, { key: 1 }, {
-                default: withCtx(() => [
-                  createVNode(VCol, null, {
-                    default: withCtx(() => [
-                      createVNode(_component_IFXItemSelectList, {
-                        title: "Contacts",
-                        items: _ctx.item.contacts,
-                        "onUpdate:items": _cache[7] || (_cache[7] = ($event) => _ctx.item.contacts = $event),
-                        getEmptyItem: _ctx.$api.organizationContact.create
-                      }, {
-                        default: withCtx(({ item }) => [
-                          createVNode(_component_IFXSelectableContact, {
-                            allItems: $data.allContacts,
-                            item,
-                            errors: _ctx.errors,
-                            onCheckValidForm: _cache[6] || (_cache[6] = ($event) => $options.checkValidForm())
-                          }, null, 8, ["allItems", "item", "errors"])
-                        ]),
-                        _: 1
-                      }, 8, ["items", "getEmptyItem"])
-                    ]),
-                    _: 1
-                  })
-                ]),
-                _: 1
-              })) : createCommentVNode("", true),
-              createVNode(VRow, { justify: "end" }, {
-                default: withCtx(() => [
-                  createVNode(VCol, { class: "flex flex-grow-1 flex-grow-0" }, {
-                    default: withCtx(() => [..._cache[9] || (_cache[9] = [
-                      createTextVNode(" ", -1)
-                    ])]),
-                    _: 1
-                  }),
-                  createVNode(VCol, null, {
-                    default: withCtx(() => [
-                      createVNode(_component_IFXPageActionBar, {
-                        btnType: "submit",
-                        disabled: !_ctx.isSubmittable,
-                        onAction: $options.submit,
-                        submitting: _ctx.submitting
-                      }, null, 8, ["disabled", "onAction", "submitting"])
+                      createTextVNode(toDisplayString(_ctx.errors.non_field_errors), 1)
                     ]),
                     _: 1
                   })
@@ -21758,7 +21650,180 @@ function _sfc_render$1c(_ctx, _cache, $props, $setup, $data, $options) {
               })
             ]),
             _: 1
-          }, 8, ["modelValue"])
+          })) : createCommentVNode("", true),
+          createVNode(VRow, null, {
+            default: withCtx(() => [
+              createVNode(VCol, null, {
+                default: withCtx(() => [
+                  createVNode(VForm, {
+                    modelValue: _ctx.isValid,
+                    "onUpdate:modelValue": _cache[8] || (_cache[8] = ($event) => _ctx.isValid = $event),
+                    ref: $data.formName
+                  }, {
+                    default: withCtx(() => [
+                      createVNode(VRow, null, {
+                        default: withCtx(() => [
+                          createVNode(VCol, null, {
+                            default: withCtx(() => [
+                              createVNode(VTextField, {
+                                modelValue: _ctx.item.name,
+                                "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => _ctx.item.name = $event),
+                                label: "Name",
+                                "data-cy": "name",
+                                rules: _ctx.formRules.generic,
+                                "error-messages": _ctx.errors.name,
+                                required: "",
+                                class: "required"
+                              }, null, 8, ["modelValue", "rules", "error-messages"])
+                            ]),
+                            _: 1
+                          }),
+                          createVNode(VCol, null, {
+                            default: withCtx(() => [
+                              createVNode(VSelect, {
+                                modelValue: _ctx.item.rank,
+                                "onUpdate:modelValue": _cache[1] || (_cache[1] = ($event) => _ctx.item.rank = $event),
+                                label: "Rank",
+                                "data-cy": "rank",
+                                rules: _ctx.formRules.generic,
+                                "error-messages": _ctx.errors.rank,
+                                items: _ctx.apiRef.validRanks,
+                                "item-title": "text",
+                                "item-value": "value",
+                                required: "",
+                                class: "required"
+                              }, null, 8, ["modelValue", "rules", "error-messages", "items"])
+                            ]),
+                            _: 1
+                          }),
+                          createVNode(VCol, null, {
+                            default: withCtx(() => [
+                              createVNode(VTextField, {
+                                modelValue: _ctx.item.orgTree,
+                                "onUpdate:modelValue": _cache[2] || (_cache[2] = ($event) => _ctx.item.orgTree = $event),
+                                label: "Org tree",
+                                "data-cy": "org-tree",
+                                rules: _ctx.formRules.generic,
+                                "error-messages": _ctx.errors.org_tree,
+                                required: "",
+                                class: "required"
+                              }, null, 8, ["modelValue", "rules", "error-messages"])
+                            ]),
+                            _: 1
+                          })
+                        ]),
+                        _: 1
+                      }),
+                      createVNode(VRow, null, {
+                        default: withCtx(() => [
+                          createVNode(VCol, null, {
+                            default: withCtx(() => [
+                              createVNode(VTextField, {
+                                modelValue: _ctx.item.customerId,
+                                "onUpdate:modelValue": _cache[3] || (_cache[3] = ($event) => _ctx.item.customerId = $event),
+                                label: "Accounts Receivable Customer Number",
+                                "data-cy": "customer-id",
+                                "error-messages": _ctx.errors.application_key
+                              }, null, 8, ["modelValue", "error-messages"])
+                            ]),
+                            _: 1
+                          }),
+                          createVNode(VCol, null, {
+                            default: withCtx(() => [
+                              createVNode(VTextField, {
+                                modelValue: _ctx.item.addressId,
+                                "onUpdate:modelValue": _cache[4] || (_cache[4] = ($event) => _ctx.item.addressId = $event),
+                                label: "Accounts Receivable Address ID",
+                                "data-cy": "address-id"
+                              }, null, 8, ["modelValue"])
+                            ]),
+                            _: 1
+                          })
+                        ]),
+                        _: 1
+                      }),
+                      _ctx.item.id ? (openBlock(), createBlock(VRow, { key: 0 }, {
+                        default: withCtx(() => [
+                          createVNode(VCol, null, {
+                            default: withCtx(() => [
+                              createVNode(_component_IFXItemSelectList, {
+                                title: "Users",
+                                items: _ctx.item.users,
+                                "onUpdate:items": _cache[5] || (_cache[5] = ($event) => _ctx.item.users = $event),
+                                getEmptyItem: _ctx.$api.organizationUser.create
+                              }, {
+                                default: withCtx(({ item }) => [
+                                  createVNode(_component_IFXSelectableUser, {
+                                    allItems: $data.allUsers,
+                                    item,
+                                    errors: _ctx.errors
+                                  }, null, 8, ["allItems", "item", "errors"])
+                                ]),
+                                _: 1
+                              }, 8, ["items", "getEmptyItem"])
+                            ]),
+                            _: 1
+                          })
+                        ]),
+                        _: 1
+                      })) : createCommentVNode("", true),
+                      _ctx.item.id ? (openBlock(), createBlock(VRow, { key: 1 }, {
+                        default: withCtx(() => [
+                          createVNode(VCol, null, {
+                            default: withCtx(() => [
+                              createVNode(_component_IFXItemSelectList, {
+                                title: "Contacts",
+                                items: _ctx.item.contacts,
+                                "onUpdate:items": _cache[7] || (_cache[7] = ($event) => _ctx.item.contacts = $event),
+                                getEmptyItem: _ctx.$api.organizationContact.create
+                              }, {
+                                default: withCtx(({ item }) => [
+                                  createVNode(_component_IFXSelectableContact, {
+                                    allItems: $data.allContacts,
+                                    item,
+                                    errors: _ctx.errors,
+                                    onCheckValidForm: _cache[6] || (_cache[6] = ($event) => $options.checkValidForm())
+                                  }, null, 8, ["allItems", "item", "errors"])
+                                ]),
+                                _: 1
+                              }, 8, ["items", "getEmptyItem"])
+                            ]),
+                            _: 1
+                          })
+                        ]),
+                        _: 1
+                      })) : createCommentVNode("", true),
+                      createVNode(VRow, { justify: "end" }, {
+                        default: withCtx(() => [
+                          createVNode(VCol, { class: "flex flex-grow-1 flex-grow-0" }, {
+                            default: withCtx(() => [..._cache[9] || (_cache[9] = [
+                              createTextVNode(" ", -1)
+                            ])]),
+                            _: 1
+                          }),
+                          createVNode(VCol, null, {
+                            default: withCtx(() => [
+                              createVNode(_component_IFXPageActionBar, {
+                                btnType: "submit",
+                                disabled: !_ctx.isSubmittable,
+                                onAction: $options.submit,
+                                submitting: _ctx.submitting
+                              }, null, 8, ["disabled", "onAction", "submitting"])
+                            ]),
+                            _: 1
+                          })
+                        ]),
+                        _: 1
+                      })
+                    ]),
+                    _: 1
+                  }, 8, ["modelValue"])
+                ]),
+                _: 1
+              })
+            ]),
+            _: 1
+          })
         ]),
         _: 1
       })
@@ -22968,7 +23033,7 @@ const _sfc_main$17 = {
       currentContact: {},
       contactDialogOpen: false,
       addContactFormIsValid: false,
-      organizationDetailsFormIsValid: false,
+      detailsFormIsValid: false,
       showAddUserModal: false,
       showRevokeUserModal: false,
       showReactivateUserModal: false,
@@ -23080,7 +23145,7 @@ const _sfc_main$17 = {
     },
     parentNames(item) {
       if (item.parents && item.parents.length) {
-        return item.parents.map((parent) => this.$options.filters.orgNameFromSlug(parent)).join("<br/>");
+        return item.parents.map((parent) => this.$orgNameFromSlug(parent)).join("<br/>");
       }
       return "";
     },
@@ -23216,7 +23281,7 @@ function _sfc_render$17(_ctx, _cache, $props, $setup, $data, $options) {
                   createVNode(VRow, { density: "compact" }, {
                     default: withCtx(() => [
                       createVNode(VCol, null, {
-                        default: withCtx(() => [..._cache[29] || (_cache[29] = [
+                        default: withCtx(() => [..._cache[28] || (_cache[28] = [
                           createElementVNode("h3", { class: "font-weight-medium" }, "You have unsaved changes!", -1)
                         ])]),
                         _: 1
@@ -23243,7 +23308,7 @@ function _sfc_render$17(_ctx, _cache, $props, $setup, $data, $options) {
               createVNode(VRow, null, {
                 default: withCtx(() => [
                   createVNode(VCol, null, {
-                    default: withCtx(() => [..._cache[30] || (_cache[30] = [
+                    default: withCtx(() => [..._cache[29] || (_cache[29] = [
                       createElementVNode("h2", null, "Details", -1)
                     ])]),
                     _: 1
@@ -23261,7 +23326,7 @@ function _sfc_render$17(_ctx, _cache, $props, $setup, $data, $options) {
                           }), {
                             default: withCtx(() => [
                               createVNode(VIcon, null, {
-                                default: withCtx(() => [..._cache[31] || (_cache[31] = [
+                                default: withCtx(() => [..._cache[30] || (_cache[30] = [
                                   createTextVNode("mdi-pencil", -1)
                                 ])]),
                                 _: 1
@@ -23271,7 +23336,7 @@ function _sfc_render$17(_ctx, _cache, $props, $setup, $data, $options) {
                           }, 16)
                         ]),
                         default: withCtx(() => [
-                          _cache[32] || (_cache[32] = createElementVNode("span", null, "Change Organization Details", -1))
+                          _cache[31] || (_cache[31] = createElementVNode("span", null, "Change Organization Details", -1))
                         ]),
                         _: 1
                       })
@@ -23291,7 +23356,7 @@ function _sfc_render$17(_ctx, _cache, $props, $setup, $data, $options) {
                     class: "ml-4 font-weight-bold",
                     cols: "2"
                   }, {
-                    default: withCtx(() => [..._cache[33] || (_cache[33] = [
+                    default: withCtx(() => [..._cache[32] || (_cache[32] = [
                       createTextVNode("Name", -1)
                     ])]),
                     _: 1
@@ -23316,7 +23381,7 @@ function _sfc_render$17(_ctx, _cache, $props, $setup, $data, $options) {
                     class: "ml-4 font-weight-bold",
                     cols: "2"
                   }, {
-                    default: withCtx(() => [..._cache[34] || (_cache[34] = [
+                    default: withCtx(() => [..._cache[33] || (_cache[33] = [
                       createTextVNode("Rank", -1)
                     ])]),
                     _: 1
@@ -23341,7 +23406,7 @@ function _sfc_render$17(_ctx, _cache, $props, $setup, $data, $options) {
                     class: "ml-4 font-weight-bold",
                     cols: "2"
                   }, {
-                    default: withCtx(() => [..._cache[35] || (_cache[35] = [
+                    default: withCtx(() => [..._cache[34] || (_cache[34] = [
                       createTextVNode("Parents", -1)
                     ])]),
                     _: 1
@@ -23368,7 +23433,7 @@ function _sfc_render$17(_ctx, _cache, $props, $setup, $data, $options) {
                     class: "ml-4 font-weight-bold",
                     cols: "2"
                   }, {
-                    default: withCtx(() => [..._cache[36] || (_cache[36] = [
+                    default: withCtx(() => [..._cache[35] || (_cache[35] = [
                       createTextVNode("A/R Customer ID", -1)
                     ])]),
                     _: 1
@@ -23393,7 +23458,7 @@ function _sfc_render$17(_ctx, _cache, $props, $setup, $data, $options) {
                     class: "ml-4 font-weight-bold",
                     cols: "2"
                   }, {
-                    default: withCtx(() => [..._cache[37] || (_cache[37] = [
+                    default: withCtx(() => [..._cache[36] || (_cache[36] = [
                       createTextVNode("A/R Address ID", -1)
                     ])]),
                     _: 1
@@ -23425,7 +23490,7 @@ function _sfc_render$17(_ctx, _cache, $props, $setup, $data, $options) {
               createVNode(VRow, null, {
                 default: withCtx(() => [
                   createVNode(VCol, null, {
-                    default: withCtx(() => [..._cache[38] || (_cache[38] = [
+                    default: withCtx(() => [..._cache[37] || (_cache[37] = [
                       createElementVNode("h2", null, "Users", -1)
                     ])]),
                     _: 1
@@ -23446,7 +23511,7 @@ function _sfc_render$17(_ctx, _cache, $props, $setup, $data, $options) {
                           }), {
                             default: withCtx(() => [
                               createVNode(VIcon, null, {
-                                default: withCtx(() => [..._cache[39] || (_cache[39] = [
+                                default: withCtx(() => [..._cache[38] || (_cache[38] = [
                                   createTextVNode("mdi-account-plus", -1)
                                 ])]),
                                 _: 1
@@ -23456,7 +23521,7 @@ function _sfc_render$17(_ctx, _cache, $props, $setup, $data, $options) {
                           }, 16)
                         ]),
                         default: withCtx(() => [
-                          _cache[40] || (_cache[40] = createElementVNode("span", null, "Add organization users", -1))
+                          _cache[39] || (_cache[39] = createElementVNode("span", null, "Add organization users", -1))
                         ]),
                         _: 1
                       }),
@@ -23472,7 +23537,7 @@ function _sfc_render$17(_ctx, _cache, $props, $setup, $data, $options) {
                           }), {
                             default: withCtx(() => [
                               createVNode(VIcon, null, {
-                                default: withCtx(() => [..._cache[41] || (_cache[41] = [
+                                default: withCtx(() => [..._cache[40] || (_cache[40] = [
                                   createTextVNode("mdi-account-multiple-remove", -1)
                                 ])]),
                                 _: 1
@@ -23498,7 +23563,7 @@ function _sfc_render$17(_ctx, _cache, $props, $setup, $data, $options) {
                           }), {
                             default: withCtx(() => [
                               createVNode(VIcon, null, {
-                                default: withCtx(() => [..._cache[42] || (_cache[42] = [
+                                default: withCtx(() => [..._cache[41] || (_cache[41] = [
                                   createTextVNode("mdi-account-multiple-check", -1)
                                 ])]),
                                 _: 1
@@ -23548,14 +23613,14 @@ function _sfc_render$17(_ctx, _cache, $props, $setup, $data, $options) {
                           }, {
                             activator: withCtx(({ props }) => [
                               createVNode(VIcon, mergeProps(props, { color: "#fcbd01" }), {
-                                default: withCtx(() => [..._cache[43] || (_cache[43] = [
+                                default: withCtx(() => [..._cache[42] || (_cache[42] = [
                                   createTextVNode("mdi-lightbulb", -1)
                                 ])]),
                                 _: 1
                               }, 16)
                             ]),
                             default: withCtx(() => [
-                              _cache[44] || (_cache[44] = createElementVNode("span", null, "Active member", -1))
+                              _cache[43] || (_cache[43] = createElementVNode("span", null, "Active member", -1))
                             ]),
                             _: 1
                           })) : (openBlock(), createBlock(VTooltip, {
@@ -23564,14 +23629,14 @@ function _sfc_render$17(_ctx, _cache, $props, $setup, $data, $options) {
                           }, {
                             activator: withCtx(({ props }) => [
                               createVNode(VIcon, mergeProps(props, { color: "#ccc" }), {
-                                default: withCtx(() => [..._cache[45] || (_cache[45] = [
+                                default: withCtx(() => [..._cache[44] || (_cache[44] = [
                                   createTextVNode("mdi-lightbulb-outline", -1)
                                 ])]),
                                 _: 1
                               }, 16)
                             ]),
                             default: withCtx(() => [
-                              _cache[46] || (_cache[46] = createElementVNode("span", null, "Former member", -1))
+                              _cache[45] || (_cache[45] = createElementVNode("span", null, "Former member", -1))
                             ]),
                             _: 1
                           })),
@@ -23581,14 +23646,14 @@ function _sfc_render$17(_ctx, _cache, $props, $setup, $data, $options) {
                           }, {
                             activator: withCtx(({ props }) => [
                               createVNode(VIcon, mergeProps({ color: "green" }, props), {
-                                default: withCtx(() => [..._cache[47] || (_cache[47] = [
+                                default: withCtx(() => [..._cache[46] || (_cache[46] = [
                                   createTextVNode("mdi-school", -1)
                                 ])]),
                                 _: 1
                               }, 16)
                             ]),
                             default: withCtx(() => [
-                              _cache[48] || (_cache[48] = createElementVNode("span", null, "PI", -1))
+                              _cache[47] || (_cache[47] = createElementVNode("span", null, "PI", -1))
                             ]),
                             _: 1
                           })) : createCommentVNode("", true),
@@ -23598,14 +23663,14 @@ function _sfc_render$17(_ctx, _cache, $props, $setup, $data, $options) {
                           }, {
                             activator: withCtx(({ props }) => [
                               createVNode(VIcon, mergeProps({ color: "green" }, props), {
-                                default: withCtx(() => [..._cache[49] || (_cache[49] = [
+                                default: withCtx(() => [..._cache[48] || (_cache[48] = [
                                   createTextVNode("mdi-clipboard-account", -1)
                                 ])]),
                                 _: 1
                               }, 16)
                             ]),
                             default: withCtx(() => [
-                              _cache[50] || (_cache[50] = createElementVNode("span", null, "Lab Admin", -1))
+                              _cache[49] || (_cache[49] = createElementVNode("span", null, "Lab Admin", -1))
                             ]),
                             _: 1
                           })) : createCommentVNode("", true),
@@ -23615,14 +23680,14 @@ function _sfc_render$17(_ctx, _cache, $props, $setup, $data, $options) {
                           }, {
                             activator: withCtx(({ props }) => [
                               createVNode(VIcon, mergeProps({ color: "green" }, props), {
-                                default: withCtx(() => [..._cache[51] || (_cache[51] = [
+                                default: withCtx(() => [..._cache[50] || (_cache[50] = [
                                   createTextVNode("mdi-account-check", -1)
                                 ])]),
                                 _: 1
                               }, 16)
                             ]),
                             default: withCtx(() => [
-                              _cache[52] || (_cache[52] = createElementVNode("span", null, "Approver", -1))
+                              _cache[51] || (_cache[51] = createElementVNode("span", null, "Approver", -1))
                             ]),
                             _: 1
                           })) : createCommentVNode("", true)
@@ -23632,7 +23697,7 @@ function _sfc_render$17(_ctx, _cache, $props, $setup, $data, $options) {
                     ]),
                     _: 1
                   })) : (openBlock(), createBlock(VCol, { key: 1 }, {
-                    default: withCtx(() => [..._cache[53] || (_cache[53] = [
+                    default: withCtx(() => [..._cache[52] || (_cache[52] = [
                       createElementVNode("div", { class: "ml-4" }, "No users", -1)
                     ])]),
                     _: 1
@@ -23644,7 +23709,7 @@ function _sfc_render$17(_ctx, _cache, $props, $setup, $data, $options) {
               createVNode(VRow, { density: "compact" }, {
                 default: withCtx(() => [
                   createVNode(VCol, null, {
-                    default: withCtx(() => [..._cache[54] || (_cache[54] = [
+                    default: withCtx(() => [..._cache[53] || (_cache[53] = [
                       createElementVNode("h2", null, "Contacts", -1)
                     ])]),
                     _: 1
@@ -23663,7 +23728,7 @@ function _sfc_render$17(_ctx, _cache, $props, $setup, $data, $options) {
                           }), null, 16)
                         ]),
                         default: withCtx(() => [
-                          _cache[55] || (_cache[55] = createElementVNode("span", null, "Add new contact", -1))
+                          _cache[54] || (_cache[54] = createElementVNode("span", null, "Add new contact", -1))
                         ]),
                         _: 1
                       })
@@ -23730,7 +23795,7 @@ function _sfc_render$17(_ctx, _cache, $props, $setup, $data, $options) {
             default: withCtx(() => [
               createVNode(VCardTitle, { class: "d-flex align-center pa-4" }, {
                 default: withCtx(() => [
-                  _cache[57] || (_cache[57] = createElementVNode("span", { class: "text-h6" }, "Add Contact", -1)),
+                  _cache[56] || (_cache[56] = createElementVNode("span", { class: "text-h6" }, "Add Contact", -1)),
                   createVNode(VSpacer),
                   createVNode(VTooltip, { location: "top" }, {
                     activator: withCtx(({ props }) => [
@@ -23743,7 +23808,7 @@ function _sfc_render$17(_ctx, _cache, $props, $setup, $data, $options) {
                       }, props), null, 16)
                     ]),
                     default: withCtx(() => [
-                      _cache[56] || (_cache[56] = createElementVNode("span", null, "Cancel", -1))
+                      _cache[55] || (_cache[55] = createElementVNode("span", null, "Cancel", -1))
                     ]),
                     _: 1
                   })
@@ -23774,7 +23839,7 @@ function _sfc_render$17(_ctx, _cache, $props, $setup, $data, $options) {
                     color: "secondary",
                     onClick: _cache[10] || (_cache[10] = ($event) => $data.contactDialogOpen = false)
                   }, {
-                    default: withCtx(() => [..._cache[58] || (_cache[58] = [
+                    default: withCtx(() => [..._cache[57] || (_cache[57] = [
                       createTextVNode("Close", -1)
                     ])]),
                     _: 1
@@ -23785,7 +23850,7 @@ function _sfc_render$17(_ctx, _cache, $props, $setup, $data, $options) {
                     color: "secondary",
                     onClick: $options.cancelContact
                   }, {
-                    default: withCtx(() => [..._cache[59] || (_cache[59] = [
+                    default: withCtx(() => [..._cache[58] || (_cache[58] = [
                       createTextVNode("Clear", -1)
                     ])]),
                     _: 1
@@ -23796,7 +23861,7 @@ function _sfc_render$17(_ctx, _cache, $props, $setup, $data, $options) {
                     color: "primary",
                     onClick: _cache[11] || (_cache[11] = ($event) => $options.addContact())
                   }, {
-                    default: withCtx(() => [..._cache[60] || (_cache[60] = [
+                    default: withCtx(() => [..._cache[59] || (_cache[59] = [
                       createTextVNode(" Add ", -1)
                     ])]),
                     _: 1
@@ -23813,7 +23878,7 @@ function _sfc_render$17(_ctx, _cache, $props, $setup, $data, $options) {
       $data.showEditDetailModal ? (openBlock(), createBlock(VDialog, {
         key: 2,
         modelValue: $data.showEditDetailModal,
-        "onUpdate:modelValue": _cache[21] || (_cache[21] = ($event) => $data.showEditDetailModal = $event),
+        "onUpdate:modelValue": _cache[20] || (_cache[20] = ($event) => $data.showEditDetailModal = $event),
         "max-width": "600px",
         persistent: ""
       }, {
@@ -23821,41 +23886,16 @@ function _sfc_render$17(_ctx, _cache, $props, $setup, $data, $options) {
           createVNode(VCard, null, {
             default: withCtx(() => [
               createVNode(VCardTitle, null, {
-                default: withCtx(() => [
-                  _cache[63] || (_cache[63] = createTextVNode(" Change Organization Details ", -1)),
-                  createVNode(VSpacer),
-                  createVNode(VTooltip, { top: "" }, {
-                    activator: withCtx(({ props }) => [
-                      createVNode(VBtn, mergeProps({
-                        icon: "",
-                        size: "small",
-                        onClick: _cache[13] || (_cache[13] = ($event) => $data.showEditDetailModal = false),
-                        "data-cy": "ar-dialog-close"
-                      }, props), {
-                        default: withCtx(() => [
-                          createVNode(VIcon, null, {
-                            default: withCtx(() => [..._cache[61] || (_cache[61] = [
-                              createTextVNode("mdi-close", -1)
-                            ])]),
-                            _: 1
-                          })
-                        ]),
-                        _: 1
-                      }, 16)
-                    ]),
-                    default: withCtx(() => [
-                      _cache[62] || (_cache[62] = createElementVNode("span", null, "Cancel", -1))
-                    ]),
-                    _: 1
-                  })
-                ]),
+                default: withCtx(() => [..._cache[60] || (_cache[60] = [
+                  createTextVNode(" Change Organization Details ", -1)
+                ])]),
                 _: 1
               }),
               createVNode(VCardText, { class: "pb-0" }, {
                 default: withCtx(() => [
                   createVNode(VForm, {
-                    modelValue: _ctx.detailsFormIsValid,
-                    "onUpdate:modelValue": _cache[19] || (_cache[19] = ($event) => _ctx.detailsFormIsValid = $event)
+                    modelValue: $data.detailsFormIsValid,
+                    "onUpdate:modelValue": _cache[18] || (_cache[18] = ($event) => $data.detailsFormIsValid = $event)
                   }, {
                     default: withCtx(() => [
                       createVNode(VRow, { dense: "" }, {
@@ -23864,7 +23904,7 @@ function _sfc_render$17(_ctx, _cache, $props, $setup, $data, $options) {
                             default: withCtx(() => [
                               createVNode(VTextField, {
                                 modelValue: $data.name,
-                                "onUpdate:modelValue": _cache[14] || (_cache[14] = ($event) => $data.name = $event),
+                                "onUpdate:modelValue": _cache[13] || (_cache[13] = ($event) => $data.name = $event),
                                 label: "Name",
                                 "data-cy": "update-org-name",
                                 "error-messages": _ctx.errors.name
@@ -23876,7 +23916,7 @@ function _sfc_render$17(_ctx, _cache, $props, $setup, $data, $options) {
                             default: withCtx(() => [
                               createVNode(VSelect, {
                                 modelValue: $data.rank,
-                                "onUpdate:modelValue": _cache[15] || (_cache[15] = ($event) => $data.rank = $event),
+                                "onUpdate:modelValue": _cache[14] || (_cache[14] = ($event) => $data.rank = $event),
                                 label: "Rank",
                                 "data-cy": "rank",
                                 rules: _ctx.formRules.generic,
@@ -23899,7 +23939,7 @@ function _sfc_render$17(_ctx, _cache, $props, $setup, $data, $options) {
                             default: withCtx(() => [
                               createVNode(VAutocomplete, {
                                 modelValue: $data.parentSlugs,
-                                "onUpdate:modelValue": _cache[16] || (_cache[16] = ($event) => $data.parentSlugs = $event),
+                                "onUpdate:modelValue": _cache[15] || (_cache[15] = ($event) => $data.parentSlugs = $event),
                                 label: "Parents",
                                 "data-cy": "update-org-parents",
                                 items: $data.allOrganizations,
@@ -23922,7 +23962,7 @@ function _sfc_render$17(_ctx, _cache, $props, $setup, $data, $options) {
                             default: withCtx(() => [
                               createVNode(VTextField, {
                                 modelValue: $data.customerId,
-                                "onUpdate:modelValue": _cache[17] || (_cache[17] = ($event) => $data.customerId = $event),
+                                "onUpdate:modelValue": _cache[16] || (_cache[16] = ($event) => $data.customerId = $event),
                                 label: "Accounts Receivable Customer ID",
                                 "data-cy": "update-customer-id",
                                 "error-messages": _ctx.errors.application_key
@@ -23934,7 +23974,7 @@ function _sfc_render$17(_ctx, _cache, $props, $setup, $data, $options) {
                             default: withCtx(() => [
                               createVNode(VTextField, {
                                 modelValue: $data.addressId,
-                                "onUpdate:modelValue": _cache[18] || (_cache[18] = ($event) => $data.addressId = $event),
+                                "onUpdate:modelValue": _cache[17] || (_cache[17] = ($event) => $data.addressId = $event),
                                 label: "Accounts Receivable Address ID",
                                 "data-cy": "update-address-id",
                                 "error-messages": _ctx.errors.application_key
@@ -23960,7 +24000,7 @@ function _sfc_render$17(_ctx, _cache, $props, $setup, $data, $options) {
                     color: "secondary",
                     onClick: $options.cancelDetails
                   }, {
-                    default: withCtx(() => [..._cache[64] || (_cache[64] = [
+                    default: withCtx(() => [..._cache[61] || (_cache[61] = [
                       createTextVNode("Close", -1)
                     ])]),
                     _: 1
@@ -23973,7 +24013,7 @@ function _sfc_render$17(_ctx, _cache, $props, $setup, $data, $options) {
                     color: "secondary",
                     onClick: $options.openDetails
                   }, {
-                    default: withCtx(() => [..._cache[65] || (_cache[65] = [
+                    default: withCtx(() => [..._cache[62] || (_cache[62] = [
                       createTextVNode("Reset", -1)
                     ])]),
                     _: 1
@@ -23982,11 +24022,11 @@ function _sfc_render$17(_ctx, _cache, $props, $setup, $data, $options) {
                     size: "small",
                     variant: "text",
                     class: "mr-2",
-                    disabled: !_ctx.detailsFormIsValid,
+                    disabled: !$data.detailsFormIsValid,
                     color: "primary",
-                    onClick: _cache[20] || (_cache[20] = ($event) => $options.updateDetails())
+                    onClick: _cache[19] || (_cache[19] = ($event) => $options.updateDetails())
                   }, {
-                    default: withCtx(() => [..._cache[66] || (_cache[66] = [
+                    default: withCtx(() => [..._cache[63] || (_cache[63] = [
                       createTextVNode(" Update ", -1)
                     ])]),
                     _: 1
@@ -24003,40 +24043,40 @@ function _sfc_render$17(_ctx, _cache, $props, $setup, $data, $options) {
       $data.showAddUserModal ? (openBlock(), createBlock(_component_IFXAddUsers, {
         key: 3,
         modelValue: _ctx.item,
-        "onUpdate:modelValue": _cache[22] || (_cache[22] = ($event) => _ctx.item = $event),
+        "onUpdate:modelValue": _cache[21] || (_cache[21] = ($event) => _ctx.item = $event),
         showModal: $data.showAddUserModal,
-        "onUpdate:showModal": _cache[23] || (_cache[23] = ($event) => $data.showAddUserModal = $event),
+        "onUpdate:showModal": _cache[22] || (_cache[22] = ($event) => $data.showAddUserModal = $event),
         itemType: "user",
         allowSetPrimaryAffiliation: false,
-        onClose: _cache[24] || (_cache[24] = ($event) => $options.closeMemberDialog()),
+        onClose: _cache[23] || (_cache[23] = ($event) => $options.closeMemberDialog()),
         onUpdate: $options.updateOrg,
         onUser: $options.addUser
       }, null, 8, ["modelValue", "showModal", "onUpdate", "onUser"])) : createCommentVNode("", true),
       $data.showRevokeUserModal ? (openBlock(), createBlock(_component_IFXActivateDeactivateUsers, {
         key: 4,
         modelValue: $data.selectedUsers,
-        "onUpdate:modelValue": _cache[25] || (_cache[25] = ($event) => $data.selectedUsers = $event),
+        "onUpdate:modelValue": _cache[24] || (_cache[24] = ($event) => $data.selectedUsers = $event),
         activate: false,
         organization: _ctx.item,
         showModal: $data.showRevokeUserModal,
-        onClose: _cache[26] || (_cache[26] = ($event) => $options.closeMemberDialog()),
+        onClose: _cache[25] || (_cache[25] = ($event) => $options.closeMemberDialog()),
         onUpdate: $options.updateOrg
       }, null, 8, ["modelValue", "organization", "showModal", "onUpdate"])) : createCommentVNode("", true),
       $data.showReactivateUserModal ? (openBlock(), createBlock(_component_IFXActivateDeactivateUsers, {
         key: 5,
         modelValue: $data.selectedUsers,
-        "onUpdate:modelValue": _cache[27] || (_cache[27] = ($event) => $data.selectedUsers = $event),
+        "onUpdate:modelValue": _cache[26] || (_cache[26] = ($event) => $data.selectedUsers = $event),
         activate: true,
         organization: _ctx.item,
         showModal: $data.showReactivateUserModal,
-        onClose: _cache[28] || (_cache[28] = ($event) => $options.closeMemberDialog()),
+        onClose: _cache[27] || (_cache[27] = ($event) => $options.closeMemberDialog()),
         onUpdate: $options.updateOrg
       }, null, 8, ["modelValue", "organization", "showModal", "onUpdate"])) : createCommentVNode("", true)
     ]),
     _: 3
   })) : createCommentVNode("", true);
 }
-const IFXOrganizationDetail = /* @__PURE__ */ _export_sfc(_sfc_main$17, [["render", _sfc_render$17], ["__scopeId", "data-v-85421d8f"]]);
+const IFXOrganizationDetail = /* @__PURE__ */ _export_sfc(_sfc_main$17, [["render", _sfc_render$17], ["__scopeId", "data-v-9937b4a7"]]);
 var commonjsGlobal = typeof globalThis !== "undefined" ? globalThis : typeof window !== "undefined" ? window : typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : {};
 function createCommonjsModule(fn, module2) {
   return module2 = { exports: {} }, fn(module2, module2.exports), module2.exports;
@@ -46443,7 +46483,7 @@ function _sfc_render$16(_ctx, _cache, $props, $setup, $data, $options) {
               createVNode(VCol, null, {
                 default: withCtx(() => [
                   createVNode(_component_IFXButton, {
-                    size: "small",
+                    small: "",
                     btnType: "add",
                     onAction: _ctx.navigateToItemCreate
                   }, null, 8, ["onAction"])
@@ -51095,7 +51135,8 @@ const _sfc_main$N = {
     return {
       emailAddresses: [],
       items: [],
-      search: ""
+      search: "",
+      errorMessage: ""
     };
   },
   async mounted() {
@@ -51139,7 +51180,11 @@ const _sfc_main$N = {
         this.$emit("close", response);
         this.isActiveLocal = false;
       }).catch((error) => {
+        var _a;
         this.$emit("error", error);
+        const data = (_a = error == null ? void 0 : error.response) == null ? void 0 : _a.data;
+        const message2 = data && typeof data === "object" ? Object.values(data).join("\n") : data;
+        this.errorMessage = String(message2 || (error == null ? void 0 : error.message) || error || "An error occurred");
       });
     },
     maxWidth() {
@@ -51192,9 +51237,9 @@ function _sfc_render$N(_ctx, _cache, $props, $setup, $data, $options) {
             ])]),
             _: 1
           }),
-          createVNode(VCardSubtitle, { class: "text-subtitle-1" }, {
+          createVNode(VCardSubtitle, { class: "text-subtitle-1 subtitle-wrap text-break" }, {
             default: withCtx(() => [
-              createTextVNode(toDisplayString(`Request an Expense Code from the lab manager(s) for ${$props.organization.name}`), 1)
+              createTextVNode(" Enter the email address(es) of the lab manager(s) for " + toDisplayString($props.organization.name), 1)
             ]),
             _: 1
           }),
@@ -51209,16 +51254,17 @@ function _sfc_render$N(_ctx, _cache, $props, $setup, $data, $options) {
                 "search-input": $data.search,
                 "onUpdate:searchInput": _cache[1] || (_cache[1] = ($event) => $data.search = $event),
                 onChange: $options.clearSearch,
-                label: _ctx.$capitalizeFirstLetter(_ctx.label),
+                label: "Email addresses",
                 chips: "",
                 clearable: "",
                 multiple: "",
                 "hide-selected": "",
                 "item-disabled": "false",
                 "menu-props": { closeOnContentClick: true },
-                required: true,
-                "error-messages": _ctx.errorMessage,
-                class: normalizeClass({ required: _ctx.required })
+                required: "",
+                "error-messages": $data.errorMessage,
+                class: "required",
+                "hide-no-data": false
               }, {
                 item: withCtx(({ item, props }) => [
                   createVNode(VListItem, normalizeProps(guardReactiveProps(props)), {
@@ -51287,7 +51333,7 @@ function _sfc_render$N(_ctx, _cache, $props, $setup, $data, $options) {
                   })
                 ]),
                 _: 1
-              }, 8, ["modelValue", "items", "search-input", "onChange", "label", "error-messages", "class"])
+              }, 8, ["modelValue", "items", "search-input", "onChange", "error-messages"])
             ]),
             _: 1
           }),
@@ -51314,7 +51360,7 @@ function _sfc_render$N(_ctx, _cache, $props, $setup, $data, $options) {
     _: 1
   }, 8, ["modelValue", "max-width"]);
 }
-const IFXExpenseCodeRequest = /* @__PURE__ */ _export_sfc(_sfc_main$N, [["render", _sfc_render$N]]);
+const IFXExpenseCodeRequest = /* @__PURE__ */ _export_sfc(_sfc_main$N, [["render", _sfc_render$N], ["__scopeId", "data-v-eb8e5904"]]);
 const IFXProductMixin = {
   data() {
     return {
@@ -51370,15 +51416,30 @@ function _sfc_render$M(_ctx, _cache, $props, $setup, $data, $options) {
           createTextVNode(toDisplayString(_ctx.listTitle), 1)
         ]),
         actions: withCtx(() => [
-          createVNode(_component_IFXSearchField, {
-            search: _ctx.search,
-            "onUpdate:search": _cache[0] || (_cache[0] = ($event) => _ctx.search = $event)
-          }, null, 8, ["search"]),
-          createVNode(_component_IFXButton, {
-            btnType: "add",
-            small: "",
-            onAction: _ctx.navigateToItemCreate
-          }, null, 8, ["onAction"])
+          createVNode(VRow, { align: "end" }, {
+            default: withCtx(() => [
+              createVNode(VCol, null, {
+                default: withCtx(() => [
+                  createVNode(_component_IFXSearchField, {
+                    search: _ctx.search,
+                    "onUpdate:search": _cache[0] || (_cache[0] = ($event) => _ctx.search = $event)
+                  }, null, 8, ["search"])
+                ]),
+                _: 1
+              }),
+              createVNode(VCol, { class: "mb-2" }, {
+                default: withCtx(() => [
+                  createVNode(_component_IFXButton, {
+                    btnType: "add",
+                    small: "",
+                    onAction: _ctx.navigateToItemCreate
+                  }, null, 8, ["onAction"])
+                ]),
+                _: 1
+              })
+            ]),
+            _: 1
+          })
         ]),
         _: 1
       }),
@@ -56302,10 +56363,10 @@ const _sfc_main$C = {
     async deleteSelectedBillingRecords() {
       this.updating = true;
       let successCount = 0;
-      for (let i = 0; i < this.selected.length; i++) {
+      for (let i = this.selectedItemObjects.length - 1; i >= 0; i--) {
         try {
           await this.$api.billingRecord.delete(this.selectedItemObjects[i]);
-          this.items = this.items.filter((item) => !(item.id === this.selected[i]));
+          this.items = this.items.filter((item) => !(item.id === this.selectedItemObjects[i].id));
           successCount++;
         } catch (error) {
           const message2 = this.getErrorMessage(error);
@@ -56313,6 +56374,7 @@ const _sfc_main$C = {
         }
       }
       this.showMessage(`Successfully deleted ${successCount} billing record(s)`);
+      this.selectedItemObjects = [];
       this.selected = [];
       this.isLoading = false;
       this.updating = false;
@@ -56934,7 +56996,7 @@ function _sfc_render$C(_ctx, _cache, $props, $setup, $data, $options) {
                               default: withCtx(() => [
                                 createVNode(_component_IFXButton, {
                                   disabled: $data.isLoading,
-                                  size: "small",
+                                  small: "",
                                   class: "download-btn",
                                   btnType: "download"
                                 }, null, 8, ["disabled"])
@@ -57064,7 +57126,7 @@ function _sfc_render$C(_ctx, _cache, $props, $setup, $data, $options) {
                         activator: withCtx(({ props }) => [
                           createElementVNode("div", normalizeProps(guardReactiveProps(props)), [
                             createVNode(VBtn, {
-                              disabled: $data.selected.length == 0 || !$options.billingRecordsAreInitOrPending($data.selected),
+                              disabled: $data.selected.length == 0 || !$options.billingRecordsAreInitOrPending($options.selectedItemObjects),
                               icon: "",
                               size: "small",
                               color: "red",
@@ -57429,7 +57491,7 @@ function _sfc_render$C(_ctx, _cache, $props, $setup, $data, $options) {
                                       createVNode(VCol, { cols: "12" }, {
                                         default: withCtx(() => [
                                           createElementVNode("ul", _hoisted_35$1, [
-                                            (openBlock(true), createElementBlock(Fragment, null, renderList($data.selected, (record) => {
+                                            (openBlock(true), createElementBlock(Fragment, null, renderList($options.selectedItemObjects, (record) => {
                                               return openBlock(), createElementBlock("li", {
                                                 key: record.id
                                               }, [
@@ -57572,7 +57634,7 @@ function _sfc_render$C(_ctx, _cache, $props, $setup, $data, $options) {
     _: 1
   });
 }
-const IFXBillingRecordListDecimal = /* @__PURE__ */ _export_sfc(_sfc_main$C, [["render", _sfc_render$C], ["__scopeId", "data-v-40c7c04a"]]);
+const IFXBillingRecordListDecimal = /* @__PURE__ */ _export_sfc(_sfc_main$C, [["render", _sfc_render$C], ["__scopeId", "data-v-2dec6ab2"]]);
 const _sfc_main$B = {
   name: "GenericBillingSummaryList",
   mixins: [IFXItemListMixin],
@@ -58634,6 +58696,7 @@ function _sfc_render$y(_ctx, _cache, $props, $setup, $data, $options) {
               $options.hasMultipleTransactions ? (openBlock(), createBlock(VBtn, {
                 key: 0,
                 icon: "mdi-menu-right",
+                variant: "flat",
                 size: "small",
                 onClick: $options.toggleState,
                 class: "expand-icon"
@@ -58802,7 +58865,7 @@ function _sfc_render$y(_ctx, _cache, $props, $setup, $data, $options) {
     _: 1
   })) : createCommentVNode("", true);
 }
-const IFXBillingRecordDetail = /* @__PURE__ */ _export_sfc(_sfc_main$y, [["render", _sfc_render$y], ["__scopeId", "data-v-e936aafd"]]);
+const IFXBillingRecordDetail = /* @__PURE__ */ _export_sfc(_sfc_main$y, [["render", _sfc_render$y], ["__scopeId", "data-v-c3b341cd"]]);
 const _sfc_main$x = {
   name: "IFXCalculateBillingMonth",
   props: {
