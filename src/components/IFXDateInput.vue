@@ -18,6 +18,7 @@ export default {
     modelValue: { type: [String, Date], default: null },
     // moment format of the value held by v-model
     valueFormat: { type: String, default: 'YYYY-MM-DD' },
+    rules: { type: Array, default: () => [] },
   },
   emits: ['update:modelValue'],
   computed: {
@@ -32,9 +33,16 @@ export default {
         this.$emit('update:modelValue', value ? moment(value).format(this.valueFormat) : null)
       },
     },
+    // Rules written for strings get the same string this component emits
+    wrappedRules() {
+      return this.rules.map((rule) => {
+        if (typeof rule !== 'function') return rule
+        return (v) => rule(v instanceof Date ? moment(v).format(this.valueFormat) : (v ?? ''))
+      })
+    },
   },
 }
 </script>
 <template>
-  <v-date-input v-model="dateValue" v-bind="$attrs" />
+  <v-date-input v-model="dateValue" :rules="wrappedRules" v-bind="$attrs" />
 </template>
