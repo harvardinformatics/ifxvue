@@ -51,7 +51,7 @@ export default {
             <IFXSearchField v-model:search="search" />
           </v-col>
           <v-col class="mb-2">
-            <IFXButton btnType="add" xSmall @action="navigateToItemCreate" />
+            <IFXButton btnType="add" small @action="navigateToItemCreate" />
           </v-col>
         </v-row>
       </template>

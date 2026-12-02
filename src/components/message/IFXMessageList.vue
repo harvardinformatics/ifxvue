@@ -37,8 +37,14 @@ export default {
     <IFXPageHeader>
       <template #title>{{listTitle}}</template>
       <template #actions>
-        <IFXSearchField v-model:search='search'/>
-        <IFXButton size="small" btnType="add" @action="navigateToItemCreate"/>
+        <v-row no-wrap align="end">
+          <v-col>
+            <IFXSearchField v-model:search='search'/>
+          </v-col>
+          <v-col class="mb-2">
+            <IFXButton small btnType="add" @action="navigateToItemCreate"/>
+          </v-col>
+        </v-row>
       </template>
     </IFXPageHeader>
     <IFXItemDataTable
