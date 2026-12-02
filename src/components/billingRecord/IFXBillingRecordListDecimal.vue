@@ -611,7 +611,7 @@ export default {
       let successCount = 0
       for (let i = this.selectedItemObjects.length - 1; i >= 0; i--) {
         try {
-          await this.$api.billingRecord.delete(this.selectedItemObjects[i].id)
+          await this.$api.billingRecord.delete(this.selectedItemObjects[i])
           this.items = this.items.filter((item) => !(item.id === this.selectedItemObjects[i].id))
           successCount++
         } catch (error) {
